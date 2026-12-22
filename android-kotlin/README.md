@@ -50,6 +50,10 @@ export SIGNING_ALIAS=your-alias
 
 Der Signaturschlüssel des bereitgestellten Teststands ist nicht im Repository. Andere Schlüssel erzeugen kein installierbares Update auf den bestehenden Teststand.
 
+## Bekanntes Defizit: Standortberechtigungen
+
+Build 5 fordert für den vorhandenen iBeacon-Scanner weiterhin Android-Standortberechtigungen an; er erhebt keine GPS-Koordinaten. Der geplante Wechsel auf systemseitige BLE-Präsenz via Companion Device Manager soll die Rechte reduzieren. Der Lösungsweg ist noch nicht erprobt, die APK unverändert. Siehe [Berechtigungskonzept](../docs/permissions.md).
+
 ## Prüfumfang und offene Punkte
 
 Rust-Tests: 19 erfolgreich. Kotlin vollständig gegen Android SDK 35 übersetzt. Rust für ARM64-Android gebaut. APK signiert und statisch geprüft; tatsächlicher Geräte- und Migrationstest steht aus. D8 35 meldet Kotlin-2.1-Metadatenwarnungen; der Dex-Build ist dennoch erfolgreich. Für die spätere Freigabe ist eine abgestimmte Build-Toolchain vorzusehen. Ein kompletter Regressionstest mit Hintergrundbetrieb, Neustart, Alarm, Mail und Dropbox ist Voraussetzung für den Wechsel vom bisherigen Teststand. Für iOS liegt weiterhin nur der experimentelle Prototyp vor.

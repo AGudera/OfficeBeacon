@@ -61,6 +61,10 @@ Diese Verzeichnisstruktur ist eine Zielstruktur. Der aktuelle Java-Quellcode und
 
 Im Modul Exchange erstellt Rust das gemeinsame, plattformneutrale Berichtsmodell und die CSV-Dateien. Die nativen PDF-Renderer erzeugen daraus lesbare Berichte; alternative gemeinsame PDF-Bibliothek nur bei nachgewiesener Eignung. Reportberechnungen dürfen nicht durch den Renderer verändert werden. Datei- und Netzwerkzugriff sowie private Tokens bleiben kontrolliert über die Plattformadapter. Hintergrundbetrieb und NFC-Ereignisse richten sich nach den tatsächlichen Betriebssystemmöglichkeiten, nicht nach der Sprache des Kerns.
 
+### Berechtigungsarchitektur und offenes Defizit
+
+Die bisherige Android-Erfassung benötigt Standortberechtigungen, obwohl keine GPS-Koordinaten abgefragt werden. Least Privilege ist ein verbindliches Schutzziel. Der Plattformadapter soll eine standortberechtigungsfreie Präsenzquelle auf Basis des Companion Device Manager erproben, bevor gegebenenfalls eine kompatible BLE-Advertising-Erweiterung der Firmware betrachtet wird. Der Rust-Core bleibt unabhängig vom Betriebssystem und erhält normalisierte Präsenzereignisse mit Zeit und Quelle. Die Eignung, Zeitgenauigkeit und erforderlichen Rechte werden auf Zielgeräten verifiziert; keine unzutreffende `neverForLocation`-Deklaration und kein stiller Rückfall auf Standortrechte. Siehe [Berechtigungskonzept und Verifikation](permissions.md). Für iOS ist eine entsprechende plattformspezifische Prüfung erforderlich.
+
 ## 3. Gemeinsames Datenmodell, Migration und Kompatibilität
 
 - SQLite mit versioniertem Schema ist die geplante lokale Datenbasis. Arbeits- und Projektintervalle bleiben getrennt. Zeitinformationen, lokale Tageszuordnung, Quelle, Korrekturhistorie, Warnflags und optionale Projekt-/Notizbezüge werden explizit gespeichert.

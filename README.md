@@ -153,6 +153,16 @@ Die drei Parameter sind einstellbar. Der Abzug erfolgt als Sprung an der Pausens
 
 ## Sicherheit, Datenschutz, Grenzen
 
+### Bekanntes Defizit: Standortberechtigungen trotz fehlender GPS-Ortung
+
+OfficeBeacon soll nur die Präsenz einer lokalen Funkreferenz erkennen, nicht die geografische Position des Smartphones bestimmen. Die Android-Versionen 0.1.3 und 0.1.4-dev verwenden keine GPS-Koordinaten, benötigen für den bisherigen iBeacon-Scan aber Standortberechtigungen einschließlich Hintergrundstandort. Das ist eine technisch bedingte, unerwünschte Ausweitung der App-Rechte. Das Minimalprinzip (Least Privilege) wird deshalb als eigenständige Architekturanforderung verankert.
+
+**Lösungsansatz für 0.1.5 / Zielrelease 0.2.0:** Androids Companion Device Manager soll die systemseitige Überwachung bewusst zugeordneter BLE-Geräte ermöglichen, ohne dass OfficeBeacon selbst Standortberechtigungen anfordert. Ob dies mit dem bestehenden iBeacon, mehreren Arbeitsorten und ausreichender zeitlicher Genauigkeit funktioniert, wird zunächst geprüft. Das Flag `neverForLocation` allein ist keine belastbare Lösung, da es bestimmte Beacon-Signale herausfiltert und nur bei fehlender Ableitung physischer Standorte zulässig ist. Der heutige APK-Stand ist unverändert. Bei fehlender technischer Machbarkeit wird die Einschränkung transparent dokumentiert; manuelle/NFC-Erfassung ohne Standortrechte bleibt der bevorzugte Ausweichweg.
+
+Siehe [Berechtigungskonzept, Lösungsweg und Abnahmekriterien](docs/permissions.md).
+
+### Weitere Datenschutzmerkmale und Grenzen
+
 - Kein Personenname, kein Konto oder personenbezogener Zeitstempel im Beacon.
 - Tagesdaten bleiben zunächst auf dem Smartphone, Export und Netzwerkfunktionen sind optional.
 - Keine Tracking-Infrastruktur, kein Projektserver, keine App-Telemetrie.

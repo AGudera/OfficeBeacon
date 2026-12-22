@@ -9,6 +9,7 @@ OfficeBeacon soll Beschäftigte beim persönlichen Arbeitsschutz und bei der Dok
 - Freiwillige, selbstbestimmte Nutzung auf dem eigenen Smartphone, lokale Datenhoheit und keine zentrale Mitarbeiterüberwachung. Keine automatische Arbeitgeberübermittlung. Bei einem betrieblichen Rollout oder Arbeitgeberzugriff sind Mitbestimmung und Datenschutz im Einzelfall zu prüfen; siehe [Projektbeschreibung](../README.md#eigenes-smartphone-eigene-daten).
 - Gemeinsame Infrastruktur (ein Beacon für viele Mobiltelefone), aber individuelle Zeitdaten. Kein Beacon muss die Identität seiner Empfänger kennen.
 - Keine Kopplung an Home Assistant, Node-RED oder einen Projektserver.
+- Least Privilege, Privacy by Design, Privacy by Default und Local First. Keine GPS-Koordinatenerfassung, keine App-Telemetrie; optionale Rechte nur funktionsbezogen. Das bestehende Defizit der Android-Standortberechtigungen wird als eigener Arbeitspunkt behandelt (siehe [Berechtigungskonzept](permissions.md)).
 - Möglichst automatische Erfassung und diskreter Hintergrundbetrieb innerhalb der Betriebssystemgrenzen.
 - Optionale Funktionen erscheinen nur bei aktivierter bzw. vorhandener Konfiguration. Die bisherige einfache Zeiterfassung bleibt als Standard erhalten.
 - Manuelle Korrekturen sind ein regulärer Bestandteil des Systems, nicht ein Ausnahmefall.
@@ -269,7 +270,7 @@ Exchange ist optional und ändert weder Erfassungszustand noch Arbeitszeitwarnun
 | Zielstand | Schwerpunkt |
 |---|---|
 | 0.1.4 (Entwicklung) | Rust-Core-/UniFFI-Machbarkeit, native Kotlin-Migration statt Java, Datenmigration, Referenztests und App-Version im Dashboard |
-| 0.1.5 (Entwicklung) | Beacon-Suche, Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
+| 0.1.5 (Entwicklung) | Machbarkeitsprüfung standortberechtigungsfreier BLE-Präsenz (Companion Device Manager), Beacon-Suche, Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
 | 0.1.6 (Entwicklung) | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
 | 0.1.7 (Entwicklung) | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
 | 0.1.8 (Entwicklung) | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
@@ -307,6 +308,9 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 | AC-23 | Migration und in-place Update von 0.1.3 werden mit bestehenden Zeitdaten, Berechnungsparametern, Alarmflags und Dropbox-Konfiguration erfolgreich getestet; keine Daten gehen verloren oder werden dupliziert. |
 | AC-24 | Gemeinsamer Rust-Core und generierte Schnittstellen sind getrennt von Plattformhardware testbar; Android und iOS rufen dieselbe Fachlogik auf. iOS-Freigabe erst nach vollständiger eigener Prüfung. |
 
+| AC-25 | Android-Zielbuild ohne Standortberechtigungen im Manifest und ohne Standort-Laufzeitdialog; keine GPS-Abfrage. Technische Eignung der Beacon-Präsenz über CDM einschließlich Hintergrundbetrieb, Ereignislatenz und Mehrfachbeacons auf realer Hardware geprüft. Bei Nichterfüllung Defizit offenhalten und keine standortberechtigungsfreie BLE-Erfassung behaupten. |
+| AC-26 | Optionale Rechte nur für bewusst genutzte Funktionen; verweigerte Rechte führen zu transparenten Einschränkungen, nicht zu erfundenen Zeitdaten. iOS separat verifizieren. |
+
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
 - Behandlung von Reiseunterbrechungen und Abgrenzung zwischen Reisedauer und arbeitszeitrelevanter Reisezeit.
@@ -314,6 +318,7 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 - Format und Migrationsstrategie für die neuen CSV-Spalten; genaue Behandlung von Tages-/Zeitzonenübergängen.
 - SQLite-Schema, Backups/Wiederherstellung, UniFFI-Integrationsprüfung, tatsächliche Migration und optionaler Konfigurationsexport/-import.
 - Detaillierte PDF-Vorlagen, Exportprofil-Schema, konkrete Zielsystem-Spezifikationen, Rundung und Datenminimierung.
+- CDM-Machbarkeit mit bestehendem iBeacon, stabiler Identität, mehreren Arbeitsorten, Zeitgenauigkeit und iOS-Alternativen; siehe [Berechtigungskonzept](permissions.md).
 - NFC- und Audio-Berechtigungen je Plattform, Format und maximale Länge von Audioaufnahmen.
 - Verfahren zur späteren Transkription, Löschung und Exportfreigabe für sensible Projekte.
 - Umfang der einfachen Änderungshistorie und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.
