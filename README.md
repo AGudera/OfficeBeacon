@@ -11,7 +11,7 @@ Ursprünglich entstand das Projekt, um die eigene Anwesenheit im Büro möglichs
 | Komponente | Version | Status / Download |
 |---|---|---|
 | [Beacon (ESP32)](beacon/) | 0.1.0-heart | [Flash-Image](beacon/firmware/OfficeBeacon-heart.bin), auf M5Stack Atom Matrix erprobt |
-| [Android](android/) | 0.1.2 (Build 3) | [Signierte APK](android/releases/OfficeBeacon-0.1.2.apk), Android 12+ |
+| [Android](android/) | 0.1.3 (Build 4) | [Signierte APK](android/releases/OfficeBeacon-0.1.3.apk), Android 12+ |
 | [iOS](ios/) | 0.1.0-dev | Experimenteller SwiftUI/CoreLocation-Prototyp; noch kein verifiziertes iOS-Build |
 
 ## Prinzip

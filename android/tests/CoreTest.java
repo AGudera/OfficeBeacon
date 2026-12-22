@@ -54,6 +54,24 @@ public class CoreTest {
         try{Store.parseEditTime(corrected.date,"25:00");throw new AssertionError("Invalid hour allowed");}catch(java.time.DateTimeException expected){check(true,"Invalid hour rejected");}
         check(Store.day(start).equals("2026-12-21"),"Local date");
         check(Store.day(start+16*60*60000L).equals("2026-12-22"),"Next day boundary");
+        Store.Day december22=new Store.Day("2026-12-22",Store.parseEditTime("2026-12-22","08:00"),45,360,570);
+        december22.last=Store.parseEditTime(december22.date,"13:30");
+        Store.Day january=new Store.Day("2027-01-01",Store.parseEditTime("2027-01-01","08:00"),45,360,570);
+        january.last=Store.parseEditTime(january.date,"17:00");
+        List<Store.Day> mixed=Arrays.asList(january,december22,corrected);
+        String dec="/2026/OfficeBeacon_2026-12.csv",jan="/2027/OfficeBeacon_2027-01.csv";
+        Map<String,String> before=Store.monthlyCsv(mixed);
+        check(before.size()==2&&before.containsKey(dec)&&before.containsKey(jan),"Calendar-year/month file separation");
+        check(before.get(dec).equals(Store.HEADER+corrected.csv()+december22.csv()),"Monthly CSV header once, sorted ascending");
+        check(before.get(jan).equals(Store.HEADER+january.csv()),"New month contains only its own records");
+        check(before.equals(Store.monthlyCsv(Arrays.asList(corrected,december22,january))),"Stable snapshot regardless of input order");
+        check(Store.monthlyCsv(Arrays.asList(corrected,corrected)).get(dec).equals(Store.HEADER+corrected.csv()),"No duplicate date rows");
+        check(Store.monthlyCsv(Collections.emptyList()).isEmpty(),"No empty month files");
+        corrected.last=Store.parseEditTime(corrected.date,"16:00");
+        Map<String,String> after=Store.monthlyCsv(mixed);
+        check(!after.get(dec).equals(before.get(dec))&&after.get(dec).contains(";480;45;435;"),"Historical net correction updates month CSV");
+        check(after.get(jan).equals(before.get(jan)),"Historical correction leaves unrelated month unchanged");
+        check(after.get(dec).contains(december22.csv()),"Historical correction preserves other days in month");
         byte[] beacon=hex("021542a0000020264000800000000000000100010001c5");
         check(BeaconService.matches(beacon),"Exact OfficeBeacon manufacturer payload");
         beacon[21]=2;check(!BeaconService.matches(beacon),"Wrong minor rejected");beacon[21]=1;

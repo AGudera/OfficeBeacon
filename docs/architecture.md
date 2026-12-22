@@ -28,7 +28,7 @@ sequenceDiagram
       A->>N: Ton und Nachricht
     end
     opt Internet und Dropbox konfiguriert
-      A->>D: Tages-CSV überschreiben
+      A->>D: Geänderte Monats-CSV überschreiben
     end
 ```
 
@@ -49,4 +49,4 @@ Die lokale Zeitrechnung ist eine Heuristik. Tageswechsel, Zeitzonenwechsel, Ausf
 
 ## Datenfluss nach außen
 
-Dropbox: Nutzer erstellt eigene App mit App-Folder-Zugriff und files.content.write; OAuth 2 PKCE mit Refresh-Token. Nur Tages-CSV wird übertragen. Gmail: optionaler direkter TLS-SMTP-Versand, Einrichtung über App-Passwort. Sensible lokale Credentials sind mittels Android Keystore verschlüsselt, nicht Bestandteil des Builds.
+Dropbox: Nutzer erstellt eigene App mit App-Folder-Zugriff und files.content.write; OAuth 2 PKCE mit Refresh-Token. Monatsdateien werden aus lokalen Tagesdatensätzen neu generiert, nach Datum sortiert und in `YYYY/OfficeBeacon_YYYY-MM.csv` gespeichert. SHA-256 pro Monat entscheidet, ob ein Upload notwendig ist. Bei manueller Korrektur oder Verlassen des Büros (nach rund zwei Minuten ohne Empfang) wird ein neuer Abgleich versucht. Alte Tagesdateien werden nicht gelöscht. Dropbox ist ein Exportziel, keine Datenbank oder Quelle für eine Mehrgeräte-Synchronisation. Gmail: optionaler direkter TLS-SMTP-Versand, Einrichtung über App-Passwort. Sensible lokale Credentials sind mittels Android Keystore verschlüsselt, nicht Bestandteil des Builds.

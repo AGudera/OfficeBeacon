@@ -23,10 +23,19 @@ PASS Corrected day persisted and restored
 PASS Invalid hour rejected
 PASS Local date
 PASS Next day boundary
+PASS Calendar-year/month file separation
+PASS Monthly CSV header once, sorted ascending
+PASS New month contains only its own records
+PASS Stable snapshot regardless of input order
+PASS No duplicate date rows
+PASS No empty month files
+PASS Historical net correction updates month CSV
+PASS Historical correction leaves unrelated month unchanged
+PASS Historical correction preserves other days in month
 PASS Exact OfficeBeacon manufacturer payload
 PASS Wrong minor rejected
 PASS Wrong major rejected
 PASS Different UUID rejected
 PASS Truncated payload rejected
 PASS Missing payload rejected
-Passed 31 checks
+Passed 40 checks

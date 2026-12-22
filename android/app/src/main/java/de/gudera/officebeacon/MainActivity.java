@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
         foot=text("",13,MUTED,false);top.addView(foot);gross=text("",15,TEXT,false);top.addView(gross);space(top,12);
         LinearLayout a=row();first=metric(a,"First Seen");last=metric(a,"Last Seen");top.addView(a);
         space(top,12);deadline=text("Warnzeit —",17,AMBER,true);top.addView(deadline);
-        switchButton=btn("Erfassung starten",true,()->{if(BeaconService.running||store.p.getBoolean("enabled",false)){store.p.edit().putBoolean("enabled",false).apply();stopService(new Intent(this,BeaconService.class));refresh();}else requestStart();});top.addView(switchButton,new LinearLayout.LayoutParams(-1,dp(50)));
+        switchButton=btn("Erfassung starten",true,()->{if(BeaconService.running||store.p.getBoolean("enabled",false)){store.p.edit().putBoolean("enabled",false).apply();stopService(new Intent(this,BeaconService.class));refresh();syncAfterChange();}else requestStart();});top.addView(switchButton,new LinearLayout.LayoutParams(-1,dp(50)));
         LinearLayout totals=card(content);LinearLayout rr=row();week=metric(rr,"Woche · netto");month=metric(rr,"Monat · netto");totals.addView(rr);grossTotals=text("",13,MUTED,false);totals.addView(grossTotals);
         LinearLayout sync=card(content);sync.addView(text("Synchronisation",18,TEXT,true));space(sync,6);drop=text("",14,MUTED,false);sync.addView(drop);mail=text("",14,MUTED,false);sync.addView(mail);
         LinearLayout hist=card(content);hist.addView(text("Letzte Tage · netto",18,TEXT,true));space(hist,8);history=text("",15,TEXT,false);hist.addView(history);
@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
         l.addView(text(label,13,MUTED,false));EditText e=new EditText(this);e.setSingleLine(true);e.setTextColor(TEXT);e.setHintTextColor(MUTED);e.setTextSize(16);e.setInputType(input);e.setText(val);e.setPadding(dp(10),dp(8),dp(10),dp(8));e.setBackground(shape(BG,10,BORDER));l.addView(e,new LinearLayout.LayoutParams(-1,dp(49)));space(l,10);return e;
     }
     private void showSettings(){
-        page="settings";frame("Einstellungen","OfficeBeacon · v0.1.2");
+        page="settings";frame("Einstellungen","OfficeBeacon · v0.1.3");
         LinearLayout calc=card(content);calc.addView(text("Arbeitszeit",19,TEXT,true));space(calc,8);
         pauseField=field(calc,"Pauschale Pause in Minuten",""+store.pause(),InputType.TYPE_CLASS_NUMBER);
         pauseAfterField=field(calc,"Pause ab Anwesenheit (Minuten)",""+store.pauseAfter(),InputType.TYPE_CLASS_NUMBER);
@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
         button(calc,"Arbeitszeit speichern",true,()->{
             try{long p=Long.parseLong(pauseField.getText().toString()),a=Long.parseLong(pauseAfterField.getText().toString()),l=Long.parseLong(limitField.getText().toString());int r=Integer.parseInt(rssiField.getText().toString());
                 if(p<0||p>240||a<0||a>1439||l<1||l>1200||p+l>=1440||r< -127||r>0)throw new NumberFormatException();
-                store.configure(p,a,l,r);toast("Gespeichert");
+                store.configure(p,a,l,r);toast("Gespeichert");syncAfterChange();
             }catch(Exception e){toast("Ungültige Minuten oder Signalstärke");}
         });
         button(calc,"Alarm testen",false,()->BeaconService.alarm(this,"OfficeBeacon · Testalarm","Dies ist ein Test; keine Arbeitszeitwarnung."));
@@ -149,14 +149,14 @@ public class MainActivity extends Activity {
         button(gmail,"Gmail-App-Passwort erstellen",false,()->open("https://myaccount.google.com/apppasswords"));
         button(gmail,"Mailverbindung entfernen",false,()->{try{secrets.put("smtp","");store.p.edit().putString("mailStatus","Nicht eingerichtet").apply();toast("Mailverbindung entfernt");showSettings();}catch(Exception e){toast("Entfernen fehlgeschlagen");}});
         LinearLayout db=card(content);db.addView(text("Dropbox",19,TEXT,true));space(db,6);db.addView(text("Status: "+store.p.getString("dropboxStatus","Nicht verbunden"),13,MUTED,false));
-        db.addView(text("Eigene Dropbox-App mit App-Ordner und Berechtigung files.content.write anlegen. Nur App-Key nötig.",13,MUTED,false));space(db,8);
+        db.addView(text("Monats-CSV je Kalenderjahr. Eigene Dropbox-App mit App-Ordner und Berechtigung files.content.write anlegen. Nur App-Key nötig.",13,MUTED,false));space(db,8);
         keyField=field(db,"Dropbox App-Key",store.p.getString("pendingKey",store.p.getString("dropboxKey","")),InputType.TYPE_CLASS_TEXT);
         button(db,"Dropbox-App anlegen",false,()->open("https://www.dropbox.com/developers/apps"));
         button(db,"1. Dropbox autorisieren",true,()->{try{open(new Cloud(this).authorizationUrl(keyField.getText().toString().trim()));}catch(Exception e){toast("App-Key oder Autorisierung prüfen");}});
         codeField=field(db,"Autorisierungscode aus dem Browser","",InputType.TYPE_CLASS_TEXT);
         button(db,"2. Code übernehmen",true,()->{String code=codeField.getText().toString();runTask("Dropbox verbinden",()->{Cloud c=new Cloud(this);c.authorize(code);c.sync();});});
-        button(db,"Jetzt synchronisieren",false,()->{if(!secrets.has("refresh")){toast("Dropbox zuerst verbinden");return;}runTask("Dropbox-Synchronisation",()->new Cloud(this).sync());});
-        button(db,"Dropbox lokal trennen",false,()->{try{new Cloud(this).disconnect();toast("Lokal getrennt. Zugriff zusätzlich in Dropbox widerrufen.");showSettings();}catch(Exception e){toast("Trennen fehlgeschlagen");}});
+        button(db,"Jetzt synchronisieren",false,()->{if(!secrets.has("refresh")){toast("Dropbox zuerst verbinden");return;}runTask("Dropbox-Synchronisation",()->new Cloud(this).sync(true));});
+        button(db,"Dropbox lokal trennen",false,()->runTask("Dropbox lokal trennen",()->new Cloud(this).disconnect()));
         LinearLayout info=card(content);info.addView(text("Beacon und Berechtigungen",19,TEXT,true));space(info,8);info.addView(text("OfficeBeacon\n"+Store.UUID+"\nMajor 1 · Minor 1",14,MUTED,false));
         button(info,"Android-App-Einstellungen",false,this::appInfo);
         button(info,"Akku-Einstellungen öffnen",false,()->{try{startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));}catch(Exception e){appInfo();}});
@@ -169,6 +169,12 @@ public class MainActivity extends Activity {
     }
     interface Task{void run()throws Exception;}
     private void runTask(String name,Task task){toast(name+" läuft …");io.execute(()->{try{task.run();handler.post(()->{toast(name+" erfolgreich");if(page.equals("settings"))showSettings();});}catch(Exception e){handler.post(()->toast(name+": "+BeaconService.shortError(e)));}});}
+    private void syncAfterChange(){
+        if(!secrets.has("refresh"))return;
+        store.p.edit().putString("dropboxStatus","Synchronisation ausstehend").apply();
+        Context app=getApplicationContext();
+        io.execute(()->{try{new Cloud(app).sync();}catch(Exception ignored){/* Cloud stores error; service retries. */}});
+    }
     private void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){toast("Kein Browser verfügbar");}}
     private void editDay(){
         List<Store.Day> ds=store.days();if(ds.isEmpty()){toast("Noch keine Daten");return;}
@@ -187,7 +193,7 @@ public class MainActivity extends Activity {
                 if(!store.edit(x.date,f,t)){toast("Korrektur konnte nicht gespeichert werden");return;}
                 Store.Day saved=store.read(x.date);
                 if(saved==null||saved.first!=f||saved.last!=t){toast("Korrektur konnte nicht bestätigt werden");return;}
-                dialog.dismiss();showHome();
+                dialog.dismiss();showHome();syncAfterChange();
                 toast("Gespeichert: "+x.date+" · netto "+Store.duration(saved.net()));
             }));
             dialog.show();

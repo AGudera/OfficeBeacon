@@ -1,11 +1,11 @@
 ----------
-1. WARNING in app/src/main/java/de/gudera/officebeacon/Cloud.java (at line 43)
+1. WARNING in /workspace/scratch/229fd78c52bd/public-project/android/app/src/main/java/de/gudera/officebeacon/Cloud.java (at line 44)
 	HttpsURLConnection c=(HttpsURLConnection)new URL(url).openConnection();
 	                                             ^^^^^^^^
 The constructor URL(String) is deprecated
 ----------
 ----------
-2. WARNING in app/src/main/java/de/gudera/officebeacon/MainActivity.java (at line 197)
+2. WARNING in /workspace/scratch/229fd78c52bd/public-project/android/app/src/main/java/de/gudera/officebeacon/MainActivity.java (at line 203)
 	@Override public void onBackPressed(){if(!page.equals("home"))showHome();else super.onBackPressed();}
 	                                                                                    ^^^^^^^^^^^^^^^
 The method onBackPressed() from the type Activity is deprecated

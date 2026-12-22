@@ -1,4 +1,4 @@
-# OfficeBeacon 0.1.2 – Android
+# OfficeBeacon 0.1.3 – Android
 
 Native Android-App für den stationären M5Stack Atom Matrix.
 Android 12 (API 31) oder neuer. Kein Automate, Tasker, Home Assistant oder Node-RED.
@@ -11,13 +11,13 @@ Die neue App liest vorhandene Tagesdaten, Einstellungen und verschlüsselte
 Zugangsdaten unverändert. Für alte Tagesdaten ohne Pausenschwelle gilt
 der Standard 360 Minuten, weshalb Nettozeiten rückwirkend neu berechnet
 werden können. Die Originalzeitstempel und Alarm-/Mailflags bleiben erhalten.
-Geänderte Tages-CSV-Dateien werden beim nächsten Sync überschrieben.
+Geänderte Monats-CSV-Dateien werden beim nächsten Sync überschrieben.
 Die neue Einstellung wirkt auf den laufenden Tag und künftige Tage.
 Nach dem Update App öffnen und laufende Erfassung prüfen.
 
 ## Schnellstart
 
-1. OfficeBeacon-0.1.2.apk auf dem Pixel herunterladen und öffnen. Falls Android
+1. OfficeBeacon-0.1.3.apk auf dem Pixel herunterladen und öffnen. Falls Android
    fragt, der verwendeten App (z. B. Dateien oder Browser) die Installation
    unbekannter Apps erlauben; nach der Installation kann die Freigabe zurückgenommen werden.
 2. OfficeBeacon öffnen, „Erfassung starten“ drücken, Bluetooth-/Standort- und
@@ -52,14 +52,24 @@ Der Beacon ist bereits fest hinterlegt:
    angezeigt; ihn kopieren und in die App im Feld „Autorisierungscode“ einfügen.
    „2. Code übernehmen“ drücken. Die App nutzt PKCE/S256 und Offline-Refresh.
 6. In Dropbox unter Apps → Name deiner Dropbox-App sollten nach der Synchronisation
-   Tagesdateien erscheinen, z. B. 2026-12-21.csv.
+   Monatsdateien erscheinen, z. B. 2026/OfficeBeacon_2026-12.csv.
    „Jetzt synchronisieren“ erlaubt einen direkten Test.
 
-Die App überträgt neue/geänderte Tagesdateien direkt in ihren Dropbox-App-Ordner.
-Sie überschreibt die jeweilige Tagesdatei, nicht andere Dateien.
+Die App generiert aus den lokalen Tagesdaten pro Kalendermonat eine CSV mit
+Kopfzeile und genau einer Zeile pro Tag, chronologisch sortiert. Beispielpfad:
+`2026/OfficeBeacon_2026-12.csv`. Geänderte Monate werden vollständig überschrieben,
+unveränderte übersprungen (SHA-256). Der Upload nutzt die Pfadstruktur des
+Dropbox-App-Ordners. Die App erzeugt keine separaten neuen Tagesdateien.
+Alte Tagesdateien bleiben unangetastet; bestehende lokale Daten werden übernommen.
 Solange die Erfassung aktiv ist, erfolgt alle 15 Minuten ein Sync-Versuch, außerdem
-zu Beginn eines neuen erkannten Tages und bei Alarm. Bei fehlender Verbindung
-bleiben die Daten lokal; der nächste Sync-Versuch holt sie nach.
+zu Beginn eines neuen erkannten Tages, bei Alarm und nach ca. zwei Minuten ohne
+Beacon-Empfang. Nach manueller Zeitkorrektur, Änderung der Berechnungsparameter
+oder manuellem Stopp wird ein sofortiger Hintergrund-Upload versucht.
+„Jetzt synchronisieren“ lädt sämtliche lokal vorhandenen Monate neu hoch.
+Bei fehlender Verbindung bleiben die Daten lokal; der nächste Sync-Versuch
+bei laufendem Dienst oder manuell holt sie nach. Keine Rücksynchronisation
+und keine Mehrgeräte-Zusammenführung: nicht mehrere Geräte mit demselben
+Dropbox-App-Ordner synchronisieren lassen.
 „Dropbox lokal trennen“ löscht lokale OAuth-Zugangsdaten; für einen vollständigen
 Widerruf die Verbindung zusätzlich in den Dropbox-Kontoeinstellungen entfernen.
 
@@ -129,7 +139,7 @@ kein automatischer Mailversand möglich.
 ## Build und Teststatus
 
 APK mit Android SDK 35, Eclipse ECJ, D8, AAPT2 und apksigner gebaut. APK-Signatur
-geprüft; 31 JVM-Prüfungen für Filter, CSV, Kalendertag und Zeitberechnung erfolgreich.
+geprüft; 40 JVM-Prüfungen für Filter, CSV, Kalendertag und Zeitberechnung erfolgreich.
 Kein Android-Emulator oder physisches Gerät in diesem Build getestet; insbesondere
 Hintergrundempfang, Android-Berechtigungen, Alarmton, Gmail und Dropbox müssen
 auf dem Pixel erprobt werden. Betriebssystem, Akkuoptimierungen oder fehlende

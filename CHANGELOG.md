@@ -1,5 +1,13 @@
 # Versionshistorie
 
+## Android 0.1.3 (versionCode 4)
+- Dropbox: kumulierte Monatsdatei je Kalenderjahr, eine Zeile pro Tag, chronologisch sortiert.
+- Bestehende lokal gespeicherte Tage werden bei der nächsten Synchronisation in Monatsdateien übernommen; alte Dropbox-Tagesdateien bleiben erhalten.
+- Sync bei Zeitkorrekturen, Einstellungen, manuellem Stopp und nach zwei Minuten ohne Beacon-Empfang; zusätzlich periodisch bei laufender Erfassung.
+- Manuelle Synchronisation lädt bei Bedarf alle Monate erneut hoch. Uploads aus UI und Dienst werden serialisiert.
+- Gleiches App-Paket und Signatur; bestehende Einstellungen und Zeitdaten bleiben beim Update erhalten.
+- Keine Wiederherstellung aus Dropbox und keine Mehrgeräte-Zusammenführung.
+
 ## Android 0.1.2 (versionCode 3) – öffentliche Projektvorbereitung
 - Manuelle Zeitkorrekturen: flexible Eingabe, bestätigte Speicherung und unmittelbare Aktualisierung der Tages- und Summenanzeige.
 - Persönliche Standard-E-Mail-Adressen entfernt; neue Installationen verlangen eigene Einstellungen.

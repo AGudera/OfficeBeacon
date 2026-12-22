@@ -54,6 +54,23 @@ final class Store {
     }
     synchronized void markMail(String date){Day d=read(date);if(d!=null){d.mail=true;save(d);}}
     synchronized String export(){StringBuilder s=new StringBuilder(HEADER);List<Day>a=days();Collections.reverse(a);for(Day d:a)s.append(d.csv());return s.toString();}
+    // Each month is exported from a single snapshot, in chronological order.
+    static Map<String,String> monthlyCsv(List<Day> days){
+        Map<String,Day> sorted=new TreeMap<>();
+        for(Day d:days)sorted.put(d.date,d);
+        Map<String,StringBuilder> builders=new TreeMap<>();
+        for(Day d:sorted.values()){
+            String month=YearMonth.from(LocalDate.parse(d.date)).toString();
+            String path="/"+month.substring(0,4)+"/OfficeBeacon_"+month+".csv";
+            StringBuilder csv=builders.get(path);
+            if(csv==null){csv=new StringBuilder(HEADER);builders.put(path,csv);}
+            csv.append(d.csv());
+        }
+        Map<String,String> result=new LinkedHashMap<>();
+        for(Map.Entry<String,StringBuilder> e:builders.entrySet())result.put(e.getKey(),e.getValue().toString());
+        return result;
+    }
+    synchronized Map<String,String> monthlyCsv(){return monthlyCsv(days());}
     synchronized boolean edit(String date,long first,long last){Day d=read(date);if(d==null||last<first||!day(first).equals(date)||!day(last).equals(date)||last>System.currentTimeMillis())return false;d.first=first;d.last=last;return save(d);}
     static long parseEditTime(String date,String value){
         String[] parts=value.trim().split(":",-1);

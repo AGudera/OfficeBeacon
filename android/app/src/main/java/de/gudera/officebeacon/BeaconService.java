@@ -20,7 +20,7 @@ public class BeaconService extends Service {
     static final byte[] MATCH=matchBytes();
     private Store store;private BluetoothLeScanner scanner;private boolean scanning;
     private Handler handler;private ExecutorService network;
-    private long lastCommit=0,lastSync=0,lastMail=0,lastAttempt=0;private boolean busy=false;
+    private long lastCommit=0,lastSync=0,lastMail=0,lastAttempt=0;private boolean busy=false,wasPresent=false;
     private static byte[] matchBytes(){
         UUID u=UUID.fromString(Store.UUID);
         return ByteBuffer.allocate(22).put((byte)2).put((byte)0x15).putLong(u.getMostSignificantBits()).putLong(u.getLeastSignificantBits()).putShort((short)1).putShort((short)1).array();
@@ -59,7 +59,7 @@ public class BeaconService extends Service {
         if(!running||r.getScanRecord()==null||!matches(r.getScanRecord().getManufacturerSpecificData(0x004c)))return;
         if(r.getRssi()<store.rssiLimit())return;
         long now=System.currentTimeMillis();
-        lastContact=now;rssi=r.getRssi();status="Beacon erkannt";
+        lastContact=now;rssi=r.getRssi();status="Beacon erkannt";wasPresent=true;
         if(now-lastCommit<5000&&now>=lastCommit&&Store.day(lastCommit).equals(Store.day(now)))return;
         boolean newDay=store.read(Store.day(now))==null;
         lastCommit=now;
@@ -105,6 +105,7 @@ public class BeaconService extends Service {
             if(scanning&&now-lastContact>=120000)status="OfficeBeacon nicht in Reichweite";
             getSystemService(NotificationManager.class).notify(1,monitor());
         }catch(Exception ignored){}
+        if(wasPresent&&now-lastContact>=120000){wasPresent=false;lastSync=0;}
         if(!busy&&(now-lastMail>=60000||now-lastSync>=15*60000)){
             boolean mail=now-lastMail>=60000,sync=now-lastSync>=15*60000;
             if(mail)lastMail=now;if(sync)lastSync=now;busy=true;

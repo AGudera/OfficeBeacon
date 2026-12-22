@@ -13,6 +13,7 @@ import java.util.*;
 final class Cloud {
     static final String TOKEN="https://api.dropboxapi.com/oauth2/token";
     static final String UPLOAD="https://content.dropboxapi.com/2/files/upload";
+    private static final Object DROPBOX_LOCK=new Object();
     final Store s;final Secrets secret;
     Cloud(Context c){s=Store.get(c);secret=new Secrets(c);}
     static String enc(String x)throws Exception{return URLEncoder.encode(x,"UTF-8");}
@@ -24,21 +25,21 @@ final class Cloud {
         secret.put("pkce",verifier);s.p.edit().putString("pendingKey",key).commit();
         return "https://www.dropbox.com/oauth2/authorize?client_id="+enc(key)+"&response_type=code&token_access_type=offline&code_challenge_method=S256&code_challenge="+enc(sha(verifier))+"&scope=files.content.write";
     }
-    void authorize(String code)throws Exception{
+    void authorize(String code)throws Exception{synchronized(DROPBOX_LOCK){
         String key=s.p.getString("pendingKey",""),v=secret.get("pkce");
         if(key.isEmpty()||v.isEmpty()||code.trim().isEmpty())throw new Exception("Autorisierung zuerst im Browser starten");
         JSONObject j=post(TOKEN,"application/x-www-form-urlencoded","code="+enc(code.trim())+"&grant_type=authorization_code&client_id="+enc(key)+"&code_verifier="+enc(v),null,null);
         String refresh=j.getString("refresh_token");secret.put("refresh",refresh);secret.put("pkce","");
         s.p.edit().putString("dropboxKey",key).remove("pendingKey").putString("dropboxStatus","Verbunden").apply();
-        // Force a new sync for every day on new authorization.
-        android.content.SharedPreferences.Editor e=s.p.edit();for(String k:s.p.getAll().keySet())if(k.startsWith("sync:"))e.remove(k);e.apply();
-    }
+        // Force a new sync for every month on new authorization.
+        android.content.SharedPreferences.Editor e=s.p.edit();for(String k:s.p.getAll().keySet())if(k.startsWith("sync:")||k.startsWith("syncMonth:"))e.remove(k);e.apply();
+    }}
     String accessToken()throws Exception{
         String key=s.p.getString("dropboxKey",""),r=secret.get("refresh");
         if(key.isEmpty()||r.isEmpty())throw new Exception("Dropbox nicht verbunden");
         return post(TOKEN,"application/x-www-form-urlencoded","grant_type=refresh_token&refresh_token="+enc(r)+"&client_id="+enc(key),null,null).getString("access_token");
     }
-    void disconnect()throws Exception{secret.put("refresh","");secret.put("pkce","");s.p.edit().remove("dropboxKey").remove("pendingKey").putString("dropboxStatus","Nicht verbunden").apply();}
+    void disconnect()throws Exception{synchronized(DROPBOX_LOCK){secret.put("refresh","");secret.put("pkce","");s.p.edit().remove("dropboxKey").remove("pendingKey").putString("dropboxStatus","Nicht verbunden").apply();}}
     static JSONObject post(String url,String type,String body,String token,String arg)throws Exception{
         HttpsURLConnection c=(HttpsURLConnection)new URL(url).openConnection();
         c.setRequestMethod("POST");c.setDoOutput(true);c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(20000);
@@ -56,18 +57,30 @@ final class Cloud {
             }
         }finally{c.disconnect();}
     }
-    void sync()throws Exception{
-        if(!secret.has("refresh"))return;
-        List<Store.Day> list=s.days();String access=null;
-        for(Store.Day d:list){
-            String csv=Store.HEADER+d.csv(),hash=sha(csv);
-            if(hash.equals(s.p.getString("sync:"+d.date,"")))continue;
-            if(access==null)access=accessToken();
-            JSONObject arg=new JSONObject().put("path","/"+d.date+".csv").put("mode","overwrite").put("autorename",false).put("mute",true);
-            post(UPLOAD,"application/octet-stream",csv,access,arg.toString());
-            s.p.edit().putString("sync:"+d.date,hash).apply();
+    void sync()throws Exception{sync(false);}
+    void sync(boolean force)throws Exception{
+        // UI and background service share this lock; no stale snapshot can
+        // overwrite a more recent upload from another local worker.
+        synchronized(DROPBOX_LOCK){
+            if(!secret.has("refresh"))return;
+            try{
+                Map<String,String> months=s.monthlyCsv();String access=null;
+                for(Map.Entry<String,String> month:months.entrySet()){
+                    String path=month.getKey(),csv=month.getValue(),hash=sha(csv);
+                    String key="syncMonth:"+path;
+                    if(!force&&hash.equals(s.p.getString(key,"")))continue;
+                    if(access==null)access=accessToken();
+                    JSONObject arg=new JSONObject().put("path",path).put("mode","overwrite").put("autorename",false).put("mute",true);
+                    post(UPLOAD,"application/octet-stream",csv,access,arg.toString());
+                    // Only mark a month synced after its successful upload.
+                    s.p.edit().putString(key,hash).commit();
+                }
+                s.p.edit().putString("dropboxStatus","Synchronisiert "+Store.time(System.currentTimeMillis())).apply();
+            }catch(Exception e){
+                s.p.edit().putString("dropboxStatus","Sync ausstehend: "+BeaconService.shortError(e)).apply();
+                throw e;
+            }
         }
-        s.p.edit().putString("dropboxStatus","Synchronisiert "+Store.time(System.currentTimeMillis())).apply();
     }
     static boolean validMail(String x){return x!=null&&x.matches("[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");}
     void mail(String subject,String message)throws Exception{
