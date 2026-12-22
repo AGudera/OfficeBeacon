@@ -215,20 +215,19 @@ OfficeBeacon/
 - Offline-Daten bleiben lokal; fehlgeschlagene Übertragungen erneut versuchen. Nach Monatswechsel neue Datei; Korrekturen vergangener Monate aktualisieren den richtigen Monat.
 - Kein gemeinsamer Dropbox-Zielordner mehrerer Nutzender; derzeit keine Rücksynchronisation oder Mehrgeräte-Zusammenführung. Alte Tagesdateien werden nicht gelöscht. Private Zugangsdaten, personenbezogene Testdaten und Schlüssel bleiben außerhalb des öffentlichen Repositorys.
 
-### 9.3 Nachweismodus: manipulationsanzeigendes Ereignisprotokoll (geplant)
+### 9.3 Nachvollziehbarkeit und bewusste Architekturentscheidung
 
-Ziel ist eine nachvollziehbare persönliche Dokumentation, die bei Bedarf als ergänzender Nachweis vorgelegt und unabhängig technisch überprüft werden kann. Der Nachweismodus darf das Recht auf Korrektur von fehlerhaften Daten nicht aufheben oder eine zentrale Arbeitgeberkontrolle einführen.
+**Entscheidung:** Die zeitweise diskutierte kryptografische Verkettung und digitale Signatur von Arbeitszeitereignissen werden nicht umgesetzt. Sie könnten unter zusätzlichen Vertrauensannahmen nachträgliche Veränderungen erkennbar machen, aber nicht die inhaltliche Richtigkeit oder Vollständigkeit einer Anwesenheitsbuchung belegen. Externe Vertrauensanker, Schlüsselverwaltung, signierte Nachweisdateien und separate Prüfroutinen würden die persönliche Anwendung wesentlich verkomplizieren, ohne dieses Grundproblem zu lösen.
 
-- Erfassungen, Start/Stopp, Pausen, relevante Einstellungen, Zeitkorrekturen und erkannte Uhrzeitänderungen werden als fortlaufende, eindeutig nummerierte Ereignisse mit Quelle und Zeitinformation dokumentiert.
-- Änderungen erfolgen fachlich durch neue Korrekturereignisse mit Verweis auf den ursprünglichen Eintrag, nicht durch stilles Überschreiben des Ereignisverlaufs.
-- Vorgesehen ist eine deterministische Serialisierung, kryptografische Hash-Verkettung (z. B. SHA-256) und digitale Signaturen mit individuellem, möglichst hardwaregeschütztem Geräteschlüssel. Der private Schlüssel verbleibt im Betriebssystem-Schlüsselspeicher und wird nicht in Dropbox oder Git abgelegt.
-- Gerätezeit, Zeitzone, monotone Zeitbasis soweit verfügbar sowie Neustart-/Datenlückenindikatoren helfen, Zeitänderungen und Unterbrechungen sichtbar zu machen. Eine verlässliche absolute Uhrzeit ist damit allein nicht garantiert.
-- Ein optionaler Nachweisexport enthält Ereignisprotokoll bzw. erforderliche Projekt-/Arbeitszeitdaten, Prüfmanifest mit Dateihashes, Kettenstand, Signatur, öffentlichem Schlüssel bzw. dessen Fingerabdruck, Softwareversion und Prüfanleitung. Die gewöhnliche überschreibbare Monats-CSV bleibt eine lesbare Auswertung; alte signierte Nachweisstände werden nicht still durch korrigierte ersetzt.
-- Eine lokale, unabhängige Prüfroutine soll geänderte Einträge, fehlende Ereignisse innerhalb einer Kette, inkonsistente Signaturen und falsche Exportdateihashes erkennen.
-- Eine selbstverwaltete Hash-Kette kann ohne extern bekannten Prüfwert vollständig neu begonnen, gekürzt oder ersetzt werden. Deshalb ist ein optionaler, vom Nutzer separat verwahrter oder extern vertrauenswürdig zeitverankerter Prüfwert für belastbarere Nachweise vorzusehen. Ein externer Dienst ist keine Voraussetzung für die normale Nutzung; keine automatische Weitergabe an Dritte.
-- Schlüsselwechsel, Gerätewechsel, Neuinstallation, Datenverlust, bewusste Löschung und nicht lückenlose Erfassung bleiben transparent. Der Nutzer behält Kontrolle über Aufbewahrung, Export und Löschung.
+Stattdessen:
 
-**Grenze des Nachweises:** Die Unverändertheit eines einmal signierten Datensatzes ist nicht mit der Wahrheit oder Vollständigkeit des Erfassungsereignisses gleichzusetzen. iBeacon-Kennungen können nachgebildet, NFC-Sessions vergessen und tatsächliche Arbeit außerhalb der registrierten Orte geleistet werden. Auf manipulierten oder kompromittierten Geräten ist auch die vertrauenswürdige Erzeugung von Ereignissen eingeschränkt. Eine digitale Signatur ist kein automatischer Beweis der arbeitsrechtlichen Anerkennung. Die Eignung eines freiwillig weitergegebenen Nachweises und die betriebliche Nutzung sind organisatorisch und rechtlich getrennt zu bewerten.
+- Zeitdaten, Erfassungsquelle (BLE/NFC/manuell), ursprüngliche Einträge und spätere manuelle Korrekturen verständlich dokumentieren.
+- Änderungen mit Zeitstempel und optionalem Korrekturgrund erfassen; betroffene Auswertungen und Monatsdateien aktualisieren.
+- Sichtbare Erfassungslücken und erkannte Uhrzeitänderungen als Plausibilitätshinweise ausgeben, soweit technisch zuverlässig möglich.
+- CSV als lesbare persönliche Dokumentation optional exportieren; Datenweitergabe bleibt unter Kontrolle der Person.
+- Keine Zusicherung einer manipulationssicheren oder automatisch rechtsverbindlichen Erfassung. Beacon-Spoofing, vergessene NFC-Buchungen und Arbeit außerhalb registrierter Zonen bleiben mögliche Grenzen.
+
+Die Änderungshistorie ist eine Nachvollziehbarkeitshilfe, keine unveränderliche Beweiskette. Übliche Sicherheitsmaßnahmen (APK-Signierung, Schutz von Zugangsdaten, TLS und technische Dropbox-Änderungserkennung) bleiben unberührt.
 
 ## 10. Entwicklungsreihenfolge (Vorschlag, keine zugesagten Releases)
 
@@ -239,7 +238,6 @@ Ziel ist eine nachvollziehbare persönliche Dokumentation, die bei Bedarf als er
 | 0.1.6 | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
 | 0.1.7 | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
 | 0.1.8 | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
-| 0.1.9 | Ereignisprotokoll, Nachweismodus, signierte Exporte und Prüfroutine |
 | 0.2.0 | Konsolidierte, getestete Module, Datenmigration, Dokumentation und Release |
 | Nachgelagert | Automatische Transkription, weitere Schutzprüfungen, iOS-Funktionsparität je nach Machbarkeit |
 
@@ -263,9 +261,9 @@ Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrun
 | AC-12 | Offline-Audioaufnahme und lokale Speicherung funktionieren; ohne ausdrückliche Freigabe kein Audio-/Transkriptionsupload. |
 | AC-13 | Hintergrundbetrieb, Berechtigungsentzug, Ausschalten von Bluetooth und App-Neustart werden auf einem realen Android-Gerät geprüft. |
 | AC-14 | Alle Release-Binaries werden geprüft, versioniert und mit unverändertem Update-Schlüssel signiert. iOS nur nach eigenständigem verifiziertem Build und Gerätetest freigeben. |
-| AC-15 | Änderungen an einer exportierten Datei oder einem verketteten Ereignis lösen einen Prüffehler aus. Eine legitime Korrektur erzeugt ein nachvollziehbares Folgeereignis und einen neuen signierten Nachweisstand. |
-| AC-16 | Schlüsselwechsel, Erfassungslücken und Uhrzeitsprünge bleiben sichtbar; eine fehlende externe Verankerung wird nicht als vollständiger Nachweis ausgegeben. |
-| AC-17 | Nachweisexport erfolgt ausschließlich unter Kontrolle des Nutzers, ohne automatische Arbeitgeberübermittlung. |
+| AC-15 | Eine manuelle Zeitkorrektur erhält den ursprünglichen Wert in der Änderungshistorie, dokumentiert Änderungszeitpunkt und optionalen Grund und aktualisiert die betroffenen Auswertungen. |
+| AC-16 | Erfassungslücken und erkannte Uhrzeitsprünge werden nach technischer Machbarkeit als Plausibilitätshinweise angezeigt, nicht als vollständiger Nachweis ausgegeben. |
+| AC-17 | Persönlicher Export erfolgt ausschließlich unter Kontrolle des Nutzers, ohne automatische Arbeitgeberübermittlung. |
 
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
@@ -275,7 +273,7 @@ Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrun
 - Datenbanktechnologie, Backup/Wiederherstellung und optionaler Konfigurationsexport/-import.
 - NFC- und Audio-Berechtigungen je Plattform, Format und maximale Länge von Audioaufnahmen.
 - Verfahren zur späteren Transkription, Löschung und Exportfreigabe für sensible Projekte.
-- Bedrohungsmodell, Signatur-/Schlüssellebenszyklus, optionaler Vertrauensanker und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.
+- Umfang der einfachen Änderungshistorie und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.
 - Lizenz des öffentlich vorgesehenen Repositorys und realistische iOS-Releaseplanung.
 
 Weitere Funktionen sollen erst auf Basis der praktischen Nutzung priorisiert werden.
