@@ -1,6 +1,6 @@
 # OfficeBeacon 0.2.0 – Zielarchitektur und Migrationsentscheidung
 
-**Status: geplante Architektur, noch nicht implementiert.** OfficeBeacon Android 0.1.3 (Build 4) bleibt der verfügbare Java-Teststand. Der Wechsel ist Bestandteil des nächsten geplanten öffentlichen Funktionsreleases 0.2.0, kein bereits erfolgter Rewrite. Das Ziel ist eine belastbare Architektur und ein konsolidierter erster Funktionsumfang, keine Zusicherung einer endgültig abgeschlossenen Produktentwicklung.
+**Status: erste Implementierung 0.1.4-dev, Zielarchitektur noch nicht vollständig umgesetzt.** Rust-Core und Kotlin-Migrationsadapter sind vorhanden und auf dem Build-Host geprüft; die aktive Android-App ist noch nicht migriert. Siehe [Core-Implementierung und Prüfstatus](../core/README.md). OfficeBeacon Android 0.1.3 (Build 4) bleibt der verfügbare Java-Teststand. Der Wechsel ist Bestandteil des nächsten geplanten öffentlichen Funktionsreleases 0.2.0, kein bereits erfolgter Rewrite. Das Ziel ist eine belastbare Architektur und ein konsolidierter erster Funktionsumfang, keine Zusicherung einer endgültig abgeschlossenen Produktentwicklung.
 
 ## 1. Architekturentscheidung
 

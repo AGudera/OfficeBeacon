@@ -46,6 +46,10 @@ Stattdessen setzt das Zielkonzept auf verständliche Zeitdaten, transparente Erf
 | [Android](android/) | 0.1.3 (Build 4) | [Signierte APK](android/releases/OfficeBeacon-0.1.3.apk), Android 12+ |
 | [iOS](ios/) | 0.1.0-dev | Experimenteller SwiftUI/CoreLocation-Prototyp; noch kein verifiziertes iOS-Build |
 
+## Aktiver Entwicklungsstand 0.1.4-dev
+
+Die Umsetzung der Zielarchitektur hat begonnen: [Rust-Core](core/) mit verifizierten Legacy-Rechenregeln, SQLite-Migration und Monats-CSV sowie ein [Kotlin-Migrationsadapter](android/migration-kotlin/) sind im Repository vorhanden. 18 Rust-Tests und sechs Kotlin/UniFFI-Host-Prüfgruppen sind erfolgreich; Swift-Bindings wurden generiert. Die Android-Adapter wurden gegen SDK 35 kompiliert, jedoch noch nicht auf einem Smartphone ausgeführt. Es handelt sich nicht um eine neue APK. Der installierbare Teststand bleibt 0.1.3.
+
 ## Ausblick: OfficeBeacon 0.2.0 (Zielkonzept)
 
 Der derzeitige Teststand bleibt bewusst eine einfache persönliche Anwesenheitserfassung. Für eine erste konsolidierte Version 0.2.0 ist der modulare Ausbau geplant:

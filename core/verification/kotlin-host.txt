@@ -1,0 +1,6 @@
+PASS Kotlin -> Rust legacy net calculation (23 min)
+PASS Kotlin -> Rust warning at 9:30 net
+PASS Kotlin -> Rust monthly CSV
+PASS Kotlin migration -> SQLite -> correction -> reopen
+PASS corrupted legacy entry rejected
+PASS Kotlin clock adapter: observe, alarm once, history, CSV, DST ambiguity rejection

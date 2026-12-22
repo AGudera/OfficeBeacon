@@ -15,3 +15,6 @@
 *.idsig
 .DS_Store
 # Release artifacts are explicitly stored in beacon/firmware and android/releases.
+
+# Rust build outputs
+**/target/

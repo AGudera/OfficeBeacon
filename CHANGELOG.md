@@ -1,5 +1,13 @@
 # Versionshistorie
 
+## Entwicklung 0.1.4-dev (kein APK-Release)
+
+- Erster gemeinsamer Rust-Core mit 0.1.3-kompatibler Tagesberechnung, Monats-CSV und SQLite-Legacy-Migration.
+- Transaktionale Beobachtung, Alarm-/Mailstatus und nachvollziehbare Korrekturhistorie; Intervallvereinigung als Grundlage weiterer Session-Erfassung.
+- UniFFI-Kotlin-/Swift-Bindings und Kotlin-Migrations-/Zeitadapter.
+- 18 Rust-Prüfungen, sechs Kotlin/UniFFI-Host-Prüfgruppen; Android-Adapter gegen SDK 35 kompiliert. Keine neue Zielplattform-APK oder IPA.
+- Bestehendes Android-Release 0.1.3 und vorhandene Firmware unverändert.
+
 ## Android 0.1.3 (versionCode 4)
 - Dropbox: kumulierte Monatsdatei je Kalenderjahr, eine Zeile pro Tag, chronologisch sortiert.
 - Bestehende lokal gespeicherte Tage werden bei der nächsten Synchronisation in Monatsdateien übernommen; alte Dropbox-Tagesdateien bleiben erhalten.

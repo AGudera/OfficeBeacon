@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "de.gudera.officebeacon.core"
+cdylib_name = "officebeacon_core"
+
+[bindings.swift]
+module_name = "OfficeBeaconCore"
+ffi_module_name = "OfficeBeaconCoreFFI"

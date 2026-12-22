@@ -1,0 +1,32 @@
+   Compiling officebeacon-core v0.1.4 (<repo>/core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.45s
+     Running unittests src/lib.rs (target/debug/deps/officebeacon_core-b6aa4fa9b00ba19d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compatibility.rs (target/debug/deps/compatibility-72b06eab217495d4)
+
+running 18 tests
+test csv_exact_reference ... ok
+test custom_pause_threshold ... ok
+test invalid_inputs_fail_without_overflow ... ok
+test no_negative_or_premature_pause ... ok
+test month_sorting_year_transition_and_duplicate_policy ... ok
+test pause_bigger_than_gross_clamps_net ... ok
+test rejects_csv_injection_via_clock_or_date ... ok
+test threshold_exact_millisecond ... ok
+test union_overlapping_and_adjacent_intervals ... ok
+test warning_before_pause_threshold_and_at_threshold ... ok
+test warning_exactly_9h30_net ... ok
+test migration_preserves_flags_and_custom_parameters ... ok
+test duplicate_import_rolls_back_all_rows ... ok
+test correction_history_keeps_original_values ... ok
+test invalid_import_rolls_back_all_rows ... ok
+test correction_is_transactional_and_migration_is_idempotent ... ok
+test persistent_store_survives_reopen ... ok
+test persisted_observation_triggers_only_once ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

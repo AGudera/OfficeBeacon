@@ -1,0 +1,24 @@
+[package]
+name = "officebeacon-core"
+version = "0.1.4"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "officebeacon_core"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[dependencies]
+chrono = { version = "=0.4.39", default-features = false, features = ["std"] }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+thiserror = "=2.0.12"
+uniffi = "=0.29.4"
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "officebeacon-bindgen"
+path = "src/bin/bindgen.rs"
+required-features = ["bindgen"]
