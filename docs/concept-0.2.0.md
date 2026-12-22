@@ -307,7 +307,6 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 | AC-22 | Android-APK 0.2.0 nutzt den gemeinsamen Rust-Core und nativen Kotlin-Anwendungscode statt eigener Java-Fachlogik. Eine Referenztestreihe verifiziert dieselben Fachregeln wie der bisherige Teststand. |
 | AC-23 | Migration und in-place Update von 0.1.3 werden mit bestehenden Zeitdaten, Berechnungsparametern, Alarmflags und Dropbox-Konfiguration erfolgreich getestet; keine Daten gehen verloren oder werden dupliziert. |
 | AC-24 | Gemeinsamer Rust-Core und generierte Schnittstellen sind getrennt von Plattformhardware testbar; Android und iOS rufen dieselbe Fachlogik auf. iOS-Freigabe erst nach vollständiger eigener Prüfung. |
-
 | AC-25 | Android-Zielbuild ohne Standortberechtigungen im Manifest und ohne Standort-Laufzeitdialog; keine GPS-Abfrage. Technische Eignung der Beacon-Präsenz über CDM einschließlich Hintergrundbetrieb, Ereignislatenz und Mehrfachbeacons auf realer Hardware geprüft. Bei Nichterfüllung Defizit offenhalten und keine standortberechtigungsfreie BLE-Erfassung behaupten. |
 | AC-26 | Optionale Rechte nur für bewusst genutzte Funktionen; verweigerte Rechte führen zu transparenten Einschränkungen, nicht zu erfundenen Zeitdaten. iOS separat verifizieren. |
 
