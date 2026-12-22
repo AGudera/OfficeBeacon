@@ -1,0 +1,17 @@
+# Build caches and local credentials
+**/.gradle/
+**/.pio/
+**/build/
+**/.idea/
+**/local.properties
+**/DerivedData/
+**/xcuserdata/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+.env.*
+*.idsig
+.DS_Store
+# Release artifacts are explicitly stored in beacon/firmware and android/releases.

@@ -1,0 +1,32 @@
+PASS No negative duration
+PASS 08:00 + 45 min + 570 min = 18:15
+PASS No pause at 23 minutes
+PASS No pause one millisecond before six hours
+PASS Deduct 45 minutes exactly at six hours
+PASS Net advances normally after deduction
+PASS Custom seven-hour threshold
+PASS Custom threshold reached
+PASS Early warning before pause threshold
+PASS Warning exactly at pause threshold deferred
+PASS CSV contains actual zero deduction before threshold
+PASS Just before warning
+PASS Exactly 9.5 hours net
+PASS Gross 10.25 hours
+PASS CSV record
+PASS Legacy day reads with six-hour default
+PASS Legacy alert flags and timestamps preserved
+PASS Custom threshold persists in JSON
+PASS Edit accepts single-digit hour
+PASS Edit accepts surrounding whitespace
+PASS Corrected day net recalculated
+PASS Corrected day persisted and restored
+PASS Invalid hour rejected
+PASS Local date
+PASS Next day boundary
+PASS Exact OfficeBeacon manufacturer payload
+PASS Wrong minor rejected
+PASS Wrong major rejected
+PASS Different UUID rejected
+PASS Truncated payload rejected
+PASS Missing payload rejected
+Passed 31 checks

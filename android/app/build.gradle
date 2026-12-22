@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.gudera.officebeacon'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.gudera.officebeacon'
+        minSdk 31
+        targetSdk 35
+        versionCode 3
+        versionName '0.1.2'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    // Android Studio debug builds use the local Android debug key.
+    // Configure a private signing key outside Git for release builds.
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}

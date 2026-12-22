@@ -1,0 +1,24 @@
+# Versionshistorie
+
+## Android 0.1.2 (versionCode 3) – öffentliche Projektvorbereitung
+- Manuelle Zeitkorrekturen: flexible Eingabe, bestätigte Speicherung und unmittelbare Aktualisierung der Tages- und Summenanzeige.
+- Persönliche Standard-E-Mail-Adressen entfernt; neue Installationen verlangen eigene Einstellungen.
+- Private Signaturschlüssel ausschließlich außerhalb des Repositorys.
+- Dokumentation und Projektstruktur für Firmware, Android und iOS.
+- Signierte Android-APK mit unverändertem Paketnamen für Updates der bisherigen Testinstallation.
+
+## Android 0.1.1 (versionCode 2)
+- Konfigurierbare Pausenschwelle (360 Minuten), erst dann pauschaler Abzug (45 Minuten).
+- Brutto-/Nettoanzeige und tatsächlich angewendeter CSV-Pausenabzug.
+- Korrekte Warnfrist und Kompatibilität mit bestehenden Tagesdatensätzen.
+
+## Android 0.1.0 (versionCode 1)
+- BLE-Filter, First Seen/Last Seen, lokale Tagesdaten, Alarm, CSV, Dropbox, Gmail.
+- Hintergrunddienst sowie Wochen-/Monatsübersicht.
+
+## Beacon 0.1.0-heart
+- 500-ms-iBeacon-Advertising, Local Name in Scan Response, pulsierendes grünes Herz.
+- Originaler erprobter Firmware-Build; Versionsbezeichnung nachträglich zugeordnet.
+
+## iOS 0.1.0-dev
+- Experimenteller Prototyp; keine kompilierte oder freigegebene iOS-App.
