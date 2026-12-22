@@ -77,6 +77,10 @@ Alle dort beschriebenen Erweiterungen sind geplant, nicht Bestandteil der verfü
 
 Bei batteriebetriebenen Beacons soll OfficeBeacon – soweit der jeweilige Beacon verwertbare Batteriedaten liefert – den Ladezustand bzw. die Batteriespannung anzeigen und vor einer erschöpften Batterie warnen. Das iBeacon-Signal selbst enthält kein standardisiertes Batteriefeld; nutzbar sind zusätzliche BLE-Telemetriedaten (z. B. Eddystone-TLM), dokumentierte Herstellerdaten oder der optionale Bluetooth Battery Service. Vorgesehen sind ein dezentes Batteriesymbol im Dashboard-Header, Status je Beacon und konfigurierbare Warnschwellen. Die USB-versorgte aktuelle ESP32-Firmware benötigt diese Funktion nicht. Fehlende Batteriedaten beeinträchtigen die Zeiterfassung nicht; eine Funkunterbrechung wird nicht automatisch als leere Batterie interpretiert. Siehe [Konzept zur Beacon-Zustandsüberwachung](docs/beacon-health.md). Noch nicht implementiert.
 
+### Wiederverwendbare ESP32-Library (geplanter Spin-off)
+
+Auch bestehende BLE-fähige ESP32-Projekte – etwa Bilderrahmen, Wetterstationen oder Raumluftsensoren – sollen neben ihrer eigentlichen Aufgabe als OfficeBeacon dienen können. Dafür wird die reine iBeacon-Funktion perspektivisch als eigenständige C++-Library aus der ATOM-Matrix-Firmware extrahiert, ohne LED-, Display- oder Sensorabhängigkeiten. Die Host-Anwendung behält Kontrolle über BLE-Ressourcen und Lebenszyklus. Geplant ist ein unabhängig versioniertes Library-Teilprojekt (kein Fork der gesamten Smartphone-App). Keine neue Hardware erforderlich, sofern ein geeigneter ESP32 bereits vorhanden ist und die Koexistenz verifiziert wurde. Siehe [Library-Konzept](docs/beacon-library.md). Noch nicht implementiert oder als separates Repository veröffentlicht.
+
 ## Prinzip
 
 ```mermaid

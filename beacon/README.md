@@ -31,6 +31,10 @@ flowchart TD
 
 Die aktuelle USB-versorgte ATOM-Matrix-Firmware sendet keine Batterietelemetrie. Standard-iBeacon besitzt kein Batteriefeld; der kalibrierte RSSI-Referenzwert ist kein Ladezustand. Für zukünftige batteriebetriebene Varianten können bei vorhandener Messhardware zusätzliche BLE-Telemetriepakete (z. B. Eddystone-TLM) ausgesendet werden. Externe USB-Powerbanks liefern dem ESP32 nicht automatisch ihren Ladezustand. Das iBeacon-Advertising und der LED-Heartbeat bleiben unverändert. Details: [Beacon-Zustandsüberwachung](../docs/beacon-health.md).
 
+### Library für bestehende ESP32-Projekte (Ausblick)
+
+Die iBeacon-Funktion soll als separat nutzbare, hardwareunabhängige Arduino-ESP32-C++-Library veröffentlicht werden. Dadurch kann z. B. eine Wetterstation oder ein Bilderrahmen zusätzlich als Ortsreferenz dienen. Der LED-Heartbeat bleibt im ATOM-Matrix-Hostprojekt. Die Library soll unabhängig versioniert werden; eine kontrollierte Integration mit bereits vorhandenen WLAN-/BLE-Funktionen ist zu testen. Das genaue API- und Releasekonzept ist im [Library-Spin-off](../docs/beacon-library.md) beschrieben. Die bisherige Firmware bleibt unverändert.
+
 ## Fertiges Firmware-Image flashen
 
 [OfficeBeacon-heart.bin](firmware/OfficeBeacon-heart.bin) ist ein **kombiniertes Flash-Image** für Adresse `0x0`. Das Flashen überschreibt die bisherige Firmware. Vorher ggf. vorhandenen Flash sichern.

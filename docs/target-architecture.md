@@ -69,6 +69,10 @@ Die bisherige Android-Erfassung benötigt Standortberechtigungen, obwohl keine G
 
 BLE-Batterietelemetrie wird nur bei unterstützten, eindeutig zuordenbaren Datenformaten verarbeitet. Der Plattformadapter liefert normierte Messart, Wert, Quelle und Zeit an den Rust-Core; dieser hält Zustands- und Warninformationen pro Beacon unabhängig von Arbeitszeit-/Projektkonten. Anzeige und lokale Benachrichtigung erfolgen in Kotlin bzw. Swift. Zusätzliche BLE-Advertising-Daten haben gegenüber einer aktiven GATT-Verbindung Vorrang; keine Ausweitung des Standortberechtigungsumfangs. Bestehende Beacons ohne Telemetrie bleiben kompatibel. Siehe [Zustandsüberwachung und Abnahmekriterien](beacon-health.md).
 
+### Embedded-Spin-off: generische iBeacon-Library
+
+Das unveränderte iBeacon-Protokoll wird aus dem ATOM-Matrix-Hostcode in eine generische C++-Library für Arduino-ESP32 extrahiert. Die ATOM-Referenzfirmware und andere ESP32-Projekte nutzen dieselbe Funktion; Hardware-LEDs, WLAN- und Sensorlogik verbleiben im Host. Die Library hat eigene Versionsführung und eine kleine kontrollierte API, keine Smartphone- oder Rust-Abhängigkeit. BLE-Advertising-Ressourcen müssen mit dem jeweiligen Host koordiniert werden; WLAN/BLE-Koexistenz und Zielhardware werden praktisch verifiziert. Siehe [geplanter Spin-off](beacon-library.md), noch nicht umgesetzt.
+
 ## 3. Gemeinsames Datenmodell, Migration und Kompatibilität
 
 - SQLite mit versioniertem Schema ist die geplante lokale Datenbasis. Arbeits- und Projektintervalle bleiben getrennt. Zeitinformationen, lokale Tageszuordnung, Quelle, Korrekturhistorie, Warnflags und optionale Projekt-/Notizbezüge werden explizit gespeichert.

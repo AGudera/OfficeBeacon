@@ -103,6 +103,10 @@ Jede Buchung gibt klaren visuellen, akustischen oder haptischen Rückhalt (gesta
 
 Verfügbare Batterietelemetrie wird pro Beacon ausgewertet (Prozent, Spannung oder Hersteller-Low-Battery-Flag). Batteriewarnungen sind unabhängig vom Arbeitszeitkonto. Bei geeigneten Beacons erscheint ein kleines Batteriesymbol im Dashboard-Header mit Messwert; Detailstatus je Arbeitsort/Beacon sowie konfigurierbare Warnschwellen (Vorschlag 20 % / 10 %) mit lokaler Benachrichtigung. Keine Anzeige erfundener Ladezustände; ohne Telemetrie bleibt die Funktion ausgeblendet. iBeacon selbst liefert keine Batterieinformation. Passive zusätzliche BLE-Telemetrie hat Vorrang; GATT ist nur eine optionale, zu prüfende Alternative. Keine zusätzlichen Standortrechte. Siehe [Beacon-Zustandsüberwachung](beacon-health.md).
 
+### 3.6 Wiederverwendbare ESP32-iBeacon-Library
+
+Die Beacon-Funktion wird perspektivisch als unabhängige C++-Library (Arduino-ESP32, PlatformIO) aus der Referenzfirmware extrahiert. Damit können vorhandene ESP32-Bilderrahmen, Wetterstationen und andere BLE-fähige Geräte zusätzlich eine stabile Ortsreferenz aussenden. Keine M5Stack-/LED-Abhängigkeit, kein blockierender Hauptloop, konfigurierbare Kennungen und kontrollierte Mitnutzung der BLE-Ressourcen; optionale Batteriedaten nur bei verfügbarer Hardware. Eigenständig versioniertes Spin-off nach Klärung der Lizenz und Verifikation von WLAN/BLE-Koexistenz und Hostintegration. Siehe [Library-Konzept](beacon-library.md).
+
 ## 4. Protection: konfigurierbare Warnprofile
 
 | Kategorie / Messgröße | Vorwarnung | Hauptalarm |
@@ -283,6 +287,8 @@ Exchange ist optional und ändert weder Erfassungszustand noch Arbeitszeitwarnun
 
 Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilensteine; kein Versprechen, sie einzeln öffentlich bereitzustellen. 0.2.0 ist der nächste geplante öffentliche Funktionsrelease; notwendige Fehlerkorrekturen am Teststand können hiervon getrennt bleiben. Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrundbetrieb, NFC-Erkennung und Audioaufnahme dürfen nicht mit einer pauschalen Funktionsgarantie gleichgesetzt werden. iOS hat eigene technische und organisatorische Voraussetzungen; der vorliegende Prototyp ist keine veröffentlichungsfähige App.
 
+**Paralleler Embedded-Nebenstrang ab 0.1.5:** machbare Extraktion einer eigenen ESP32-iBeacon-Library mit Minimal- und Integrationsbeispielen; unabhängige Versionierung und Veröffentlichung erst nach Lizenzklärung und Tests.
+
 ## 11. Vorläufige Akzeptanzkriterien
 
 | ID | Prüfung |
@@ -314,6 +320,7 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 | AC-25 | Android-Zielbuild ohne Standortberechtigungen im Manifest und ohne Standort-Laufzeitdialog; keine GPS-Abfrage. Technische Eignung der Beacon-Präsenz über CDM einschließlich Hintergrundbetrieb, Ereignislatenz und Mehrfachbeacons auf realer Hardware geprüft. Bei Nichterfüllung Defizit offenhalten und keine standortberechtigungsfreie BLE-Erfassung behaupten. |
 | AC-26 | Optionale Rechte nur für bewusst genutzte Funktionen; verweigerte Rechte führen zu transparenten Einschränkungen, nicht zu erfundenen Zeitdaten. iOS separat verifizieren. |
 | AC-27 | Unterstützte, eindeutig zugeordnete Batterietelemetrie zeigt pro Beacon gültige Werte und löst konfigurierbare, nicht wiederholte lokale Warnungen aus; bei unbekannten/veralteten Daten eindeutiger Status ohne erfundene Prozentwerte. USB- und andere Beacons ohne Telemetrie bleiben uneingeschränkt nutzbar; kein Einfluss auf Zeitberechnung, keine zusätzlichen Standortrechte. |
+| AC-28 | Wiederverwendbare iBeacon-Library ohne ATOM-/LED-Abhängigkeit: identische Präsenzkennung, Host-Projekt und WLAN-Betrieb bleiben funktionsfähig, Start/Stop und BLE-Ressourcenbesitz geprüft; separate Library-Lizenz, Version und Beispiele vor Veröffentlichung. |
 
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
