@@ -6,6 +6,8 @@ Firmware für **M5Stack ATOM Matrix (ESP32-PICO-D4, 4 MB Flash, 5×5-RGB-Matrix)
 
 Der ESP32 sendet etwa alle 500 ms ein iBeacon-Werbepaket und antwortet auf aktive Scans mit dem Namen OfficeBeacon. Er nimmt keine Verbindungen an. Ein kleines, grün pulsierendes Herz signalisiert die Aktivität der Firmware-Schleife; es ist kein Nachweis dafür, dass ein Smartphone den Beacon empfangen hat.
 
+Das verbindungslose Advertising ermöglicht die parallele Nutzung durch viele Smartphones. Es gibt keine per Verbindung begrenzte Teilnehmerzahl: Die Geräte empfangen dieselbe Kennung, berechnen ihre Anwesenheit aber unabhängig voneinander. Eine garantierte maximale Nutzerzahl wurde nicht ermittelt; Funkreichweite und Empfangsbedingungen begrenzen die praktische Nutzbarkeit.
+
 | Feld | Wert |
 |---|---|
 | UUID | `42A00000-2026-4000-8000-000000000001` |

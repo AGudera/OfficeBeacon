@@ -39,6 +39,10 @@ Der Beacon ist bereits fest hinterlegt:
 - Apple Manufacturer ID: 0x004C
 - Keine Kopplung erforderlich; keine Firmwareänderung.
 
+## Gemeinsamer Beacon, getrennte Zeitdaten
+
+Mehrere Mitarbeitende können dieselbe iBeacon-Kennung auf ihren jeweiligen Smartphones erfassen. Sie benötigen weder einen eigenen Beacon noch eine Kopplung mit dem ESP32. Die App speichert Zeiten, Pausenparameter und Warnungen unabhängig je Smartphone. Bei Dropbox-Nutzung sind separate Konten oder App-Ordner erforderlich, da die Monatsdateien pro Datum benannt werden und nicht geräteübergreifend zusammengeführt werden.
+
 ## Dropbox (einmaliges Setup, ohne zusätzlichen Sync-Dienst)
 
 1. https://www.dropbox.com/developers/apps besuchen, anmelden, „Create app wählen“.

@@ -10,6 +10,10 @@
 | Android-UI | Konfiguration, Übersicht, Korrektur | Dauerhafte Erfassung ohne Dienst |
 | Cloud | Optionaler CSV-Upload und SMTP | Zentrale Projektserver |
 
+## Skalierung auf mehrere Mitarbeitende
+
+Der ESP32 ist ein nicht verbindungsfähiger BLE-Broadcaster, die Smartphones sind unabhängige Scanner. Ein gesendetes Werbepaket kann von mehreren Geräten in Reichweite empfangen werden. Der Beacon verwaltet weder Sitzungen noch Teilnehmerlisten und benötigt keine zusätzliche Firmware-Instanz pro Mitarbeitendem. Die lokalen Zeitstempel entstehen auf dem jeweiligen Smartphone; eine gemeinsame Uhr oder Datenbank gibt es nicht. Eine belastbare Obergrenze für den praktischen Betrieb wurde nicht getestet. Für getrennte persönliche Exporte werden unterschiedliche Dropbox-Konten oder App-Ordner benötigt.
+
 ## Sequenz
 
 ```mermaid

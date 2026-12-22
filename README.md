@@ -34,6 +34,27 @@ flowchart LR
 
 Der Beacon sendet passiv: keine Kopplung, keine Uhrzeitsynchronisation, keine Kenntnis der anwesenden Smartphones und keine Netzwerkverbindung erforderlich. Die App filtert UUID, Major und Minor; die Signalstärke bestimmt nur, ob ein Empfang plausibel ist. Bluetooth-Reichweite ist keine präzise Raumgrenze.
 
+## Ein Beacon für viele Mitarbeitende
+
+**Ein einziger OfficeBeacon kann als gemeinsamer Anwesenheitszeitgeber für eine grundsätzlich beliebige Zahl von Mitarbeitenden dienen.** Der ESP32 sendet dieselbe iBeacon-Kennung per verbindungslosem BLE-Advertising an alle empfangsbereiten Smartphones in Funkreichweite (One-to-many-Broadcast). Es gibt keine Kopplung, keine Anmeldung am Beacon und keine feste Anzahl von Verbindungsplätzen. Der Beacon übermittelt dabei keine Uhrzeit: Jedes Smartphone verwendet seine eigene Uhr und führt unabhängig seine persönliche Anwesenheitserfassung.
+
+```mermaid
+flowchart LR
+  B["Ein OfficeBeacon<br/>gemeinsame iBeacon-Kennung"]
+  B -. "BLE Broadcast" .-> A["Smartphone A<br/>eigene Zeitdaten"]
+  B -. "BLE Broadcast" .-> C["Smartphone B<br/>eigene Zeitdaten"]
+  B -. "BLE Broadcast" .-> D["Smartphone N<br/>eigene Zeitdaten"]
+  A --> X["Persönlicher Export A"]
+  C --> Y["Persönlicher Export B"]
+  D --> Z["Persönlicher Export N"]
+```
+
+Die Zahl der Empfangsgeräte ist durch das Verbindungsmodell nicht begrenzt; eine garantierte Teilnehmerzahl oder Empfangsqualität unter hoher Funklast wurde allerdings nicht getestet. Reichweite, Gebäudestruktur, Störungen und die Hintergrundrestriktionen der Smartphones bleiben maßgeblich. Alle Mitarbeitenden verwenden dieselbe Beacon-Kennung, jedoch ihre eigenen Geräte, Einstellungen und Zeitdaten. Der Beacon weiß nicht, wer ihn empfängt, und speichert keine Anwesenheitsdaten.
+
+Bei optionalem Dropbox-Export müssen die Mitarbeitenden **getrennte Dropbox-Konten oder getrennte App-Ordner** verwenden. Die Android-App überschreibt Monatsdateien anhand ihres Datums und führt derzeit keine Daten mehrerer Smartphones zusammen. Ein gemeinsamer Dropbox-Zielordner würde zu gegenseitigem Überschreiben führen. Die Nutzung eines gemeinsamen Funk-Beacons ist damit ausdrücklich nicht gleichbedeutend mit einer zentralen betrieblichen Zeiterfassung.
+
+Technischer Hintergrund: [Bluetooth SIG, Bluetooth LE – Regulatory Aspects, Abschnitt 7.6.2: LE Advertising Broadcast](https://www.bluetooth.com/wp-content/uploads/2023/03/bluetooth-le-regulatory-aspects-document.pdf).
+
 ## Rechenprinzip (Android)
 
 ```mermaid
