@@ -1,6 +1,6 @@
 # OfficeBeacon Core – Entwicklungsmeilenstein 0.1.4
 
-**Kein installierbarer Android-Release.** Dies ist der erste Implementierungsschritt der [Zielarchitektur](../docs/target-architecture.md). Die offizielle APK bleibt 0.1.3. Das bisherige Java-Android-Projekt ist nicht aktiv auf den neuen Store umgestellt.
+**Android-Migrationskandidat vorhanden, noch kein stabiler Funktionsrelease.** Dies ist der erste Implementierungsschritt der [Zielarchitektur](../docs/target-architecture.md). Die offizielle APK bleibt 0.1.3. Die separate [Kotlin-App](../android-kotlin/) verwendet den neuen Store; die Java-Referenz bleibt unverändert.
 
 ## Realisierter Funktionsumfang
 
@@ -20,7 +20,7 @@ cargo test --locked --all-targets
 ./build-bindings.sh
 ```
 
-Der zweite Befehl erzeugt die Kotlin- und Swift-Schnittstellen unter `target/generated/` sowie die native Bibliothek für den **Build-Host**. Diese Linux- bzw. macOS-Bibliothek ist nicht für ein Android-Smartphone oder iPhone installierbar. Native Zielplattform-Builds, Packaging und App-Integration folgen. Generierte Bindings und Build-Caches werden nicht eingecheckt.
+Der zweite Befehl erzeugt die Kotlin- und Swift-Schnittstellen unter `target/generated/` sowie die native Bibliothek für den **Build-Host**. Diese Linux- bzw. macOS-Bibliothek ist nicht für ein Android-Smartphone oder iPhone installierbar. Android-ARM64-Build und Kotlin-Packaging: siehe [Android-Kotlin-App](../android-kotlin/). Generierte Bindings und Build-Caches werden nicht eingecheckt.
 
 Für den Host-Smoke-Test siehe [Kotlin-Migration](../android/migration-kotlin/README.md). Prüfergebnisse: [Rust-Tests](verification/core-tests.txt), [Kotlin-Host](verification/kotlin-host.txt).
 
@@ -28,11 +28,12 @@ Für den Host-Smoke-Test siehe [Kotlin-Migration](../android/migration-kotlin/RE
 
 | Prüfung | Stand |
 |---|---|
-| Rust: Rechenregeln, Monats-CSV, Intervalle, SQLite-Import/Korrektur | 18 Tests erfolgreich |
+| Rust: Rechenregeln, Monats-CSV, Intervalle, SQLite-Import/Korrektur | 19 Tests erfolgreich |
 | UniFFI: Kotlin-/Swift-Codegenerierung | Erfolgreich |
 | Kotlin/JVM: tatsächliche FFI-Aufrufe, JSON-Legacy-Import, SQLite, Korrektur und lokale Zeitadapter | 6 Host-Prüfgruppen erfolgreich |
 | Android-Adapter gegen SDK 35 kompiliert | Erfolgreich (Kotlin-Kompilierung, kein Gerätetest) |
-| Android-Zielbibliotheken/NDK, Kotlin-UI, BLE-Foreground-Service, NFC, App-Bundle-Integration | Ausstehend |
+| Android-Zielbibliothek (ARM64), Kotlin-UI, BLE-Foreground-Service, APK | Kompiliert; Gerätetest ausstehend |
+| NFC und weitere Plattformintegration | Ausstehend |
 | Android-Update auf vorhandene Nutzerinstallation und Migration von Credentials/Settings | Ausstehend |
 | Swift/iOS-Build, Plattformintegration, Signierung und Gerätetest | Ausstehend |
 | Erweiterte Projekte, Journal, Exchange-PDF und komplette Session-Erfassung | Ausstehend |

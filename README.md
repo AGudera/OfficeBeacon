@@ -44,11 +44,12 @@ Stattdessen setzt das Zielkonzept auf verständliche Zeitdaten, transparente Erf
 |---|---|---|
 | [Beacon (ESP32)](beacon/) | 0.1.0-heart | [Flash-Image](beacon/firmware/OfficeBeacon-heart.bin), auf M5Stack Atom Matrix erprobt |
 | [Android](android/) | 0.1.3 (Build 4) | [Signierte APK](android/releases/OfficeBeacon-0.1.3.apk), Android 12+ |
+| [Android Kotlin/Rust](android-kotlin/) | 0.1.4-dev (Build 5) | [ARM64-Test-APK](android-kotlin/releases/OfficeBeacon-0.1.4-dev.apk), noch kein Gerätetest |
 | [iOS](ios/) | 0.1.0-dev | Experimenteller SwiftUI/CoreLocation-Prototyp; noch kein verifiziertes iOS-Build |
 
 ## Aktiver Entwicklungsstand 0.1.4-dev
 
-Die Umsetzung der Zielarchitektur hat begonnen: [Rust-Core](core/) mit verifizierten Legacy-Rechenregeln, SQLite-Migration und Monats-CSV sowie ein [Kotlin-Migrationsadapter](android/migration-kotlin/) sind im Repository vorhanden. 18 Rust-Tests und sechs Kotlin/UniFFI-Host-Prüfgruppen sind erfolgreich; Swift-Bindings wurden generiert. Die Android-Adapter wurden gegen SDK 35 kompiliert, jedoch noch nicht auf einem Smartphone ausgeführt. Es handelt sich nicht um eine neue APK. Der installierbare Teststand bleibt 0.1.3.
+Die [Android-Migrations-App](android-kotlin/) ist vollständig in Kotlin implementiert und verwendet den [Rust-Core](core/) über UniFFI für Berechnung, SQLite-Datenhaltung, Monats-CSV und Korrekturen. Der native Hintergrunddienst und Cloud-Adapter sind eingebunden. 19 Rust-Tests sind erfolgreich; die ARM64-Zielbibliothek und die signierte Build-5-Test-APK sind erstellt. Der alte Java-Teststand 0.1.3 bleibt als bisheriger Referenzstand verfügbar. **Vor einem Update CSV sichern, Dropbox synchronisieren und Erfassung stoppen.** Die Migration auf einem realen Smartphone und die Regression von BLE, Alarm und Cloud sind noch nicht verifiziert. Der nächste öffentliche Funktionsrelease bleibt 0.2.0.
 
 ## Ausblick: OfficeBeacon 0.2.0 (Zielkonzept)
 

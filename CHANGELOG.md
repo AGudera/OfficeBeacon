@@ -1,11 +1,12 @@
 # Versionshistorie
 
-## Entwicklung 0.1.4-dev (kein APK-Release)
+## Entwicklung 0.1.4-dev (Build 5, ARM64-Test-APK)
 
 - Erster gemeinsamer Rust-Core mit 0.1.3-kompatibler Tagesberechnung, Monats-CSV und SQLite-Legacy-Migration.
 - Transaktionale Beobachtung, Alarm-/Mailstatus und nachvollziehbare Korrekturhistorie; Intervallvereinigung als Grundlage weiterer Session-Erfassung.
 - UniFFI-Kotlin-/Swift-Bindings und Kotlin-Migrations-/Zeitadapter.
-- 18 Rust-Prüfungen, sechs Kotlin/UniFFI-Host-Prüfgruppen; Android-Adapter gegen SDK 35 kompiliert. Keine neue Zielplattform-APK oder IPA.
+- 19 Rust-Prüfungen; zuvor sechs Kotlin/UniFFI-Host-Prüfgruppen. Kotlin-UI, BLE-Dienst, BootReceiver, Dropbox- und SMTP-Adapter mit Rust-SQLite integriert. Version im Dashboard.
+- Signierte ARM64-APK, gleicher Paketname und Signatur; Gerätetest und Update-Migration noch ausstehend. Keine iOS-IPA.
 - Bestehendes Android-Release 0.1.3 und vorhandene Firmware unverändert.
 
 ## Android 0.1.3 (versionCode 4)

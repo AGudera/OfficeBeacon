@@ -203,3 +203,18 @@ fn correction_history_keeps_original_values() {
     assert_eq!(history[0].corrected_last_ms,end);
     assert_eq!(history[0].reason.as_deref(),Some("manual"));
 }
+
+#[test]
+fn configure_does_not_fabricate_presence_or_clear_flags() {
+    let store=TimeStore::open(":memory:".into()).unwrap();
+    let mut day=d("2026-12-21",420);
+    day.alarm=true;day.mail=true;
+    store.import_legacy(vec![day.clone()]).unwrap();
+    store.configure_legacy(day.date.clone(),30,360,600).unwrap();
+    let result=store.days().unwrap().remove(0);
+    assert_eq!((result.first_ms,result.last_ms),(day.first_ms,day.last_ms));
+    assert!(result.alarm&&result.mail);
+    assert_eq!(summarize_day(result).unwrap().net_ms,390*MINUTE);
+    store.configure_legacy("2026-12-22".into(),45,360,570).unwrap();
+    assert_eq!(store.days().unwrap().len(),1);
+}

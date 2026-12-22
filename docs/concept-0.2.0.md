@@ -1,6 +1,6 @@
 # OfficeBeacon 0.2.0 – Zielkonzept und Entwicklungsplan
 
-**Status: vorläufiges Zielkonzept, erste Architekturkomponenten in Implementierung.** Der [Rust-Core](../core/README.md) und die Kotlin-Migrationsadapter sind als 0.1.4-dev auf dem Host getestet, nicht als neues App-Release. Der verfügbare Android-Teststand bleibt 0.1.3 (Build 4). Der iOS-Prototyp ist experimentell und nicht kompiliert. Die folgenden Funktionsbeschreibungen sind Anforderungen bzw. Entwurfsentscheidungen; sie sind keine Zusicherung über den derzeitigen Funktionsumfang.
+**Status: vorläufiges Zielkonzept, erste Architekturkomponenten in Implementierung.** Der [Rust-Core](../core/README.md) und die Kotlin-App sind als 0.1.4-dev integriert und als signierte ARM64-Test-APK (Build 5) gebaut. Der Gerätetest steht aus; Referenzstand bleibt 0.1.3 (Build 4). Der iOS-Prototyp ist experimentell und nicht kompiliert. Die folgenden Funktionsbeschreibungen sind Anforderungen bzw. Entwurfsentscheidungen; sie sind keine Zusicherung über den derzeitigen Funktionsumfang.
 
 ## 1. Zweck und Leitprinzipien
 

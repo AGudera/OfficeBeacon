@@ -144,6 +144,22 @@ impl TimeStore {
         Ok(Observation { day, summary, alarm_triggered })
     }
 
+    /// Update today's rule parameters without fabricating a beacon observation.
+    pub fn configure_legacy(&self, date: String, pause_min: i64, pause_after_min: i64,
+                            limit_min: i64) -> Result<(), CoreError> {
+        let db = self.lock()?;
+        if let Some(mut day) = db.query_row(&format!("{SELECT_DAY} WHERE day=?1"), [&date], read_day)
+            .optional().map_err(|_| CoreError::Storage)? {
+            day.pause_min = pause_min;
+            day.pause_after_min = pause_after_min;
+            day.limit_min = limit_min;
+            day.validate()?;
+            db.execute("UPDATE legacy_day SET pause_min=?1,pause_after_min=?2,limit_min=?3 WHERE day=?4",
+                params![pause_min,pause_after_min,limit_min,date]).map_err(|_| CoreError::Storage)?;
+        }
+        Ok(())
+    }
+
     /// The platform marks the notification only after confirmed delivery.
     pub fn mark_mail_sent(&self, date: String) -> Result<(), CoreError> {
         let count = self.lock()?.execute("UPDATE legacy_day SET mail=1 WHERE day=?1", [&date])

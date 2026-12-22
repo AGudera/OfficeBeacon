@@ -1,0 +1,50 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=OfficeBeacon Local Development, O=OfficeBeacon, C=DE
+Signer #1 certificate SHA-256 digest: 987c76a74fc1f0331eb6a951f2d6ced13a85f5f9c5a55c2d52c86ada9f76dfed
+Signer #1 certificate SHA-1 digest: 022573aef6504438e020f049a3d5bfb73dae362d
+Signer #1 certificate MD5 digest: 769f016c6028a7ef6a2507e7c102dd87
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 13cb2c98aaf45a9756c048ec67f80d3134b3846dbceb562ea8967233f8360504
+Signer #1 public key SHA-1 digest: 203e961013fb7292c6a8b134543d80903a8d8492
+Signer #1 public key MD5 digest: 2283b613f7603845c31e5d4b8e5e1021
+package: name='de.gudera.officebeacon' versionCode='5' versionName='0.1.4-dev' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'31'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.BLUETOOTH_SCAN'
+uses-permission: name='android.permission.BLUETOOTH_CONNECT'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_BACKGROUND_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+application-label:'OfficeBeacon'
+application-icon-160:'res/drawable/ic_beacon.xml'
+application: label='OfficeBeacon' icon='res/drawable/ic_beacon.xml'
+launchable-activity: name='de.gudera.officebeacon.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature: name='android.hardware.bluetooth_le'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.location'
+  uses-implied-feature: name='android.hardware.location' reason='requested android.permission.ACCESS_COARSE_LOCATION permission, and requested android.permission.ACCESS_FINE_LOCATION permission'
+main
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160'
+native-code: 'arm64-v8a'
+90d8e45f1b73ed910139ae8c3469df91245dac0069c254af14c99bb43556bb1e  android-kotlin/releases/OfficeBeacon-0.1.4-dev.apk
