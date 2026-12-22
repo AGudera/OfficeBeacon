@@ -24,6 +24,16 @@ OfficeBeacon soll rechtzeitig dazu anregen, die eigene Arbeitsbelastung zu refle
 
 Das technische Prinzip ist bewusst dezentral: Der Beacon liefert lediglich eine Ortsreferenz; persönliche Zeitdaten und Warnungen werden auf dem Smartphone der jeweiligen Person verarbeitet. Freiwillige, selbstbestimmte Nutzung und persönliche Datenhoheit stehen im Vordergrund.
 
+## Eigenes Smartphone, eigene Daten
+
+OfficeBeacon ist ausdrücklich zur freiwilligen persönlichen Nutzung auf dem **eigenen, vorzugsweise privaten Smartphone** der Beschäftigten konzipiert. Das Gerät ist das persönliche Zeitkonto. Ein gemeinsam genutzter Beacon kennt weder die Identität seiner Empfänger noch deren Anwesenheits- und Projektzeiten. Es gibt keine zentrale Arbeitgeberansicht und keine automatische Übermittlung von Zeitdaten an einen Arbeitgeber. Ein optionaler persönlicher Dropbox-Export oder eine bewusst eingerichtete E-Mail-Funktion dient zunächst dem Anwender selbst.
+
+Die private, eigeninitiierte Nutzung ohne Arbeitgeberzugriff ist grundsätzlich anders zu beurteilen als die betriebliche Einführung eines Überwachungssystems. Das Eigentum am Smartphone allein schließt jedoch Mitbestimmungs- oder Datenschutzpflichten nicht aus. Wird OfficeBeacon betrieblich vorgegeben, werden Daten für Arbeitgeberzwecke ausgewertet oder in betriebliche Systeme übernommen, ist der konkrete Einsatz unter anderem im Hinblick auf [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html) und die datenschutzrechtlichen Anforderungen zu prüfen.
+
+Die Beschäftigten sollen selbst entscheiden, ob sie eine Arbeitszeitdokumentation an Dritte weitergeben. Bei vertraulichen Projektinhalten bleiben betriebliche Vertraulichkeits- und Datenschutzvorgaben maßgeblich. Eine mögliche Delegation der Aufzeichnung entbindet den Arbeitgeber nicht von seiner Arbeitsschutzverantwortung (siehe [BMAS: Fragen und Antworten zur Arbeitszeiterfassung](https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Arbeitnehmerrechte/Regelungen-zur-Arbeitszeit/Fragen-und-Antworten/faq-arbeitszeiterfassung.html)).
+
+Für den geplanten Ausbau ist ein **manipulationserschwerender und manipulationsanzeigender Nachweismodus** vorgesehen: fortlaufend verkettete und signierte Erfassungs- bzw. Korrekturereignisse, nachvollziehbare Zeitänderungen und optional prüfbare Exporte. Damit lässt sich die technische Integrität der persönlichen Dokumentation stärken und deren Verwendung als ergänzender Nachweis unterstützen. Es bleibt zu prüfen, ob sie für einen konkreten arbeitsrechtlichen oder betrieblichen Nachweis geeignet ist. Die Signatur beweist weder tatsächliche Arbeitsleistung noch vollständige Erfassung und verhindert keine vorgetäuschten Funkereignisse. Der aktuelle Teststand 0.1.3 enthält diesen Nachweismodus noch nicht.
+
 ## Komponenten und Stand
 
 | Komponente | Version | Status / Download |

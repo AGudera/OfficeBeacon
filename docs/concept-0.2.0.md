@@ -6,7 +6,7 @@
 
 OfficeBeacon soll Beschäftigte beim persönlichen Arbeitsschutz und bei der Dokumentation ihrer Anwesenheits-, Arbeits- und optionalen Projektzeiten unterstützen. Der Ausgangspunkt sind die Schutzziele des [Arbeitsschutzgesetzes](https://www.gesetze-im-internet.de/arbschg/__1.html) und [Arbeitszeitgesetzes](https://www.gesetze-im-internet.de/arbzg/). Die Anwendung dient der Prävention überlanger Arbeitszeiten und nicht der Kontrolle der Arbeitsleistung.
 
-- Freiwillige, selbstbestimmte Nutzung, lokale Datenhoheit und keine zentrale Mitarbeiterüberwachung.
+- Freiwillige, selbstbestimmte Nutzung auf dem eigenen Smartphone, lokale Datenhoheit und keine zentrale Mitarbeiterüberwachung. Keine automatische Arbeitgeberübermittlung. Bei einem betrieblichen Rollout oder Arbeitgeberzugriff sind Mitbestimmung und Datenschutz im Einzelfall zu prüfen; siehe [Projektbeschreibung](../README.md#eigenes-smartphone-eigene-daten).
 - Gemeinsame Infrastruktur (ein Beacon für viele Mobiltelefone), aber individuelle Zeitdaten. Kein Beacon muss die Identität seiner Empfänger kennen.
 - Keine Kopplung an Home Assistant, Node-RED oder einen Projektserver.
 - Möglichst automatische Erfassung und diskreter Hintergrundbetrieb innerhalb der Betriebssystemgrenzen.
@@ -215,6 +215,21 @@ OfficeBeacon/
 - Offline-Daten bleiben lokal; fehlgeschlagene Übertragungen erneut versuchen. Nach Monatswechsel neue Datei; Korrekturen vergangener Monate aktualisieren den richtigen Monat.
 - Kein gemeinsamer Dropbox-Zielordner mehrerer Nutzender; derzeit keine Rücksynchronisation oder Mehrgeräte-Zusammenführung. Alte Tagesdateien werden nicht gelöscht. Private Zugangsdaten, personenbezogene Testdaten und Schlüssel bleiben außerhalb des öffentlichen Repositorys.
 
+### 9.3 Nachweismodus: manipulationsanzeigendes Ereignisprotokoll (geplant)
+
+Ziel ist eine nachvollziehbare persönliche Dokumentation, die bei Bedarf als ergänzender Nachweis vorgelegt und unabhängig technisch überprüft werden kann. Der Nachweismodus darf das Recht auf Korrektur von fehlerhaften Daten nicht aufheben oder eine zentrale Arbeitgeberkontrolle einführen.
+
+- Erfassungen, Start/Stopp, Pausen, relevante Einstellungen, Zeitkorrekturen und erkannte Uhrzeitänderungen werden als fortlaufende, eindeutig nummerierte Ereignisse mit Quelle und Zeitinformation dokumentiert.
+- Änderungen erfolgen fachlich durch neue Korrekturereignisse mit Verweis auf den ursprünglichen Eintrag, nicht durch stilles Überschreiben des Ereignisverlaufs.
+- Vorgesehen ist eine deterministische Serialisierung, kryptografische Hash-Verkettung (z. B. SHA-256) und digitale Signaturen mit individuellem, möglichst hardwaregeschütztem Geräteschlüssel. Der private Schlüssel verbleibt im Betriebssystem-Schlüsselspeicher und wird nicht in Dropbox oder Git abgelegt.
+- Gerätezeit, Zeitzone, monotone Zeitbasis soweit verfügbar sowie Neustart-/Datenlückenindikatoren helfen, Zeitänderungen und Unterbrechungen sichtbar zu machen. Eine verlässliche absolute Uhrzeit ist damit allein nicht garantiert.
+- Ein optionaler Nachweisexport enthält Ereignisprotokoll bzw. erforderliche Projekt-/Arbeitszeitdaten, Prüfmanifest mit Dateihashes, Kettenstand, Signatur, öffentlichem Schlüssel bzw. dessen Fingerabdruck, Softwareversion und Prüfanleitung. Die gewöhnliche überschreibbare Monats-CSV bleibt eine lesbare Auswertung; alte signierte Nachweisstände werden nicht still durch korrigierte ersetzt.
+- Eine lokale, unabhängige Prüfroutine soll geänderte Einträge, fehlende Ereignisse innerhalb einer Kette, inkonsistente Signaturen und falsche Exportdateihashes erkennen.
+- Eine selbstverwaltete Hash-Kette kann ohne extern bekannten Prüfwert vollständig neu begonnen, gekürzt oder ersetzt werden. Deshalb ist ein optionaler, vom Nutzer separat verwahrter oder extern vertrauenswürdig zeitverankerter Prüfwert für belastbarere Nachweise vorzusehen. Ein externer Dienst ist keine Voraussetzung für die normale Nutzung; keine automatische Weitergabe an Dritte.
+- Schlüsselwechsel, Gerätewechsel, Neuinstallation, Datenverlust, bewusste Löschung und nicht lückenlose Erfassung bleiben transparent. Der Nutzer behält Kontrolle über Aufbewahrung, Export und Löschung.
+
+**Grenze des Nachweises:** Die Unverändertheit eines einmal signierten Datensatzes ist nicht mit der Wahrheit oder Vollständigkeit des Erfassungsereignisses gleichzusetzen. iBeacon-Kennungen können nachgebildet, NFC-Sessions vergessen und tatsächliche Arbeit außerhalb der registrierten Orte geleistet werden. Auf manipulierten oder kompromittierten Geräten ist auch die vertrauenswürdige Erzeugung von Ereignissen eingeschränkt. Eine digitale Signatur ist kein automatischer Beweis der arbeitsrechtlichen Anerkennung. Die Eignung eines freiwillig weitergegebenen Nachweises und die betriebliche Nutzung sind organisatorisch und rechtlich getrennt zu bewerten.
+
 ## 10. Entwicklungsreihenfolge (Vorschlag, keine zugesagten Releases)
 
 | Zielstand | Schwerpunkt |
@@ -224,6 +239,7 @@ OfficeBeacon/
 | 0.1.6 | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
 | 0.1.7 | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
 | 0.1.8 | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
+| 0.1.9 | Ereignisprotokoll, Nachweismodus, signierte Exporte und Prüfroutine |
 | 0.2.0 | Konsolidierte, getestete Module, Datenmigration, Dokumentation und Release |
 | Nachgelagert | Automatische Transkription, weitere Schutzprüfungen, iOS-Funktionsparität je nach Machbarkeit |
 
@@ -247,6 +263,9 @@ Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrun
 | AC-12 | Offline-Audioaufnahme und lokale Speicherung funktionieren; ohne ausdrückliche Freigabe kein Audio-/Transkriptionsupload. |
 | AC-13 | Hintergrundbetrieb, Berechtigungsentzug, Ausschalten von Bluetooth und App-Neustart werden auf einem realen Android-Gerät geprüft. |
 | AC-14 | Alle Release-Binaries werden geprüft, versioniert und mit unverändertem Update-Schlüssel signiert. iOS nur nach eigenständigem verifiziertem Build und Gerätetest freigeben. |
+| AC-15 | Änderungen an einer exportierten Datei oder einem verketteten Ereignis lösen einen Prüffehler aus. Eine legitime Korrektur erzeugt ein nachvollziehbares Folgeereignis und einen neuen signierten Nachweisstand. |
+| AC-16 | Schlüsselwechsel, Erfassungslücken und Uhrzeitsprünge bleiben sichtbar; eine fehlende externe Verankerung wird nicht als vollständiger Nachweis ausgegeben. |
+| AC-17 | Nachweisexport erfolgt ausschließlich unter Kontrolle des Nutzers, ohne automatische Arbeitgeberübermittlung. |
 
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
@@ -256,6 +275,7 @@ Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrun
 - Datenbanktechnologie, Backup/Wiederherstellung und optionaler Konfigurationsexport/-import.
 - NFC- und Audio-Berechtigungen je Plattform, Format und maximale Länge von Audioaufnahmen.
 - Verfahren zur späteren Transkription, Löschung und Exportfreigabe für sensible Projekte.
+- Bedrohungsmodell, Signatur-/Schlüssellebenszyklus, optionaler Vertrauensanker und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.
 - Lizenz des öffentlich vorgesehenen Repositorys und realistische iOS-Releaseplanung.
 
 Weitere Funktionen sollen erst auf Basis der praktischen Nutzung priorisiert werden.
