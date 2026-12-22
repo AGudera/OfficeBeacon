@@ -51,3 +51,5 @@ Ein einziger ESP32-Beacon sendet passiv per Bluetooth LE (One-to-many Broadcast)
 Für die nächste Version ist ein gemeinsamer Rust-Kern mit nativer Kotlin-App (Android) und SwiftUI-Anbindung (iOS) geplant. Geplante Erweiterungen: mehrere Arbeitsorte, NFC-Wechsel (Dienstreisen/Projekte), flexible PDF-/CSV-Exportprofile und optionale Batteriestands-Anzeige für batteriebetriebene Beacons.
 
 Siehe auch: [Architektur](docs/architecture.md) · [Zielkonzept 0.2.0](docs/concept-0.2.0.md) · [Versionshistorie](CHANGELOG.md)
+
+**Projektdokumentation:** [PDF (LaTeX, Revision 1.0)](docs/latex/OfficeBeacon.pdf) · [Quelltext und Build-Anleitung](docs/latex/README.md).

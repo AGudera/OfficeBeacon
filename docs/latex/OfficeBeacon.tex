@@ -1,0 +1,397 @@
+% OfficeBeacon -- Projektdokumentation, eigenständig mit pdfLaTeX kompilierbar.
+% Dokumentrevision 1.0; Softwarestände siehe Abschnitt 2.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[main,import]{german}
+\usepackage{charter,courier}
+\usepackage[scaled=.93]{helvet}
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,booktabs,tabularx,array,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{obgreen}{HTML}{17694E}
+\definecolor{obdark}{HTML}{18332F}
+\definecolor{oblight}{HTML}{EAF4EF}
+\definecolor{obamber}{HTML}{946000}
+\definecolor{obgray}{HTML}{53625E}
+\hypersetup{colorlinks=true,linkcolor=obgreen,urlcolor=obgreen,
+ pdftitle={OfficeBeacon -- Projektdokumentation},pdfauthor={Andy Gudera},
+ pdfsubject={Persönliche Anwesenheitserfassung und Arbeitsschutz}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{obgreen}{\textbf{OfficeBeacon}}}
+\fancyhead[R]{\small\textcolor{obgray}{Projektdokumentation | Rev. 1.0}}
+\fancyfoot[L]{\small\textcolor{obgray}{22.12.2026}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\repourl}{https://github.com/AGudera/OfficeBeacon}
+\newcommand{\repo}[2]{\href{https://github.com/AGudera/OfficeBeacon/blob/main/#1}{#2}}
+\newcommand{\status}[1]{\textcolor{obgreen}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{obamber}{\textbf{#1}}}
+\newcommand{\hinweis}[1]{\par\medskip\noindent\colorbox{oblight}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par\medskip}
+\tikzset{component/.style={draw=obgreen,rounded corners=3pt,fill=oblight,
+  align=center,font=\small,minimum height=11mm,inner sep=5pt},
+  external/.style={draw=obgray,rounded corners=3pt,align=center,font=\small,
+  minimum height=11mm,inner sep=5pt},
+  flow/.style={-{Stealth[length=2mm]},thick,draw=obgreen},
+  optional/.style={flow,dashed}}
+\begin{document}
+
+\thispagestyle{empty}
+\vspace*{15mm}
+{\color{obgreen}\sffamily\bfseries\large PROJEKTDOKUMENTATION\par}
+\vspace{4mm}
+{\fontsize{34}{38}\selectfont\bfseries\color{obdark} OfficeBeacon\par}
+\vspace{3mm}
+{\Large Persönliche, BLE-basierte Anwesenheitserfassung\par
+und Feierabend-Erinnerung\par}
+\vspace{8mm}
+\textcolor{obgreen}{\rule{\linewidth}{1.2pt}}
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}
+\node[component,minimum width=36mm] (b) {Stationärer ESP32\\iBeacon};
+\node[component,minimum width=46mm,right=17mm of b] (a) {Eigenes Smartphone\\lokales Zeitkonto};
+\node[external,minimum width=33mm,right=13mm of a] (w) {Warnung\\optional Export};
+\draw[flow] (b) -- node[above,font=\footnotesize]{BLE} (a);
+\draw[flow] (a) -- (w);
+\end{tikzpicture}
+\end{center}
+
+\vspace{4mm}
+\textbf{Leitgedanke.} Die eigene Anwesenheit möglichst unaufdringlich erfassen, die persönliche Belastung sichtbar machen und rechtzeitig an den Feierabend erinnern -- ohne zentralen Überwachungsserver, ohne Cloud-Zwang und ohne Erfassung geografischer Koordinaten.
+
+\hinweis{\textbf{Abgrenzung:} OfficeBeacon ist eine persönliche Erinnerungshilfe für den Alltag. Die Funkanwesenheit belegt weder tatsächliche Arbeitszeit noch tatsächlich genommene Pausen. Das Projekt ist kein arbeitsrechtlicher Arbeitszeitnachweis, kein betriebliches Kontrollsystem und kein Ersatz für die Einhaltung von ArbZG und ArbSchG.}
+
+\vfill
+\begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}
+\toprule
+Dokument & Revision 1.0, 22. Dezember 2026\\
+Autor / Projekt & Andy Gudera, 42thinking.de\\
+Technischer Bezug & README und Repository-Stand 87a0e06 (vor Dokumentationscommit)\\
+Software & Beacon 0.1.0-heart; Android 0.1.3 und 0.1.4-dev; iOS 0.1.0-dev\\
+Zielgruppe & Eigengebrauch und freiwilliger Erfahrungsaustausch im Freundeskreis\\
+Repository & \href{\repourl}{github.com/AGudera/OfficeBeacon}\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vspace{8mm}
+\section*{Lesehinweis}
+Dieses Dokument ergänzt die bewusst schlanke Projektbeschreibung im README. Es unterscheidet den vorhandenen Teststand von noch nicht überprüften Entwicklungsständen und Zielentscheidungen. Die detaillierten Installationsbefehle und die vollständigen Kriterien des Zielkonzepts bleiben in den verlinkten Unterlagen maßgeblich. Dokument- und Softwareversion sind unabhängig.
+
+\subsection*{Drei Prioritäten für den nächsten Teststand}
+\begin{enumerate}
+\item \textbf{Erfassung zuverlässig machen:} Bildschirm aus, Hintergrundbetrieb und Rechte prüfen; Die App fragt keine GPS-Koordinaten ab; Standortberechtigung bleibt ein offenes Defizit.
+\item \textbf{Daten erhalten:} Update-Migration und getrennte Exportziele mit Testdaten prüfen. Einen echten Backup-/Restore-Weg entwerfen.
+\item \textbf{Kern schlank halten:} Zusatzmodule erst vertiefen, wenn der Alltagstest stabil läuft. Dokumentieren, was funktioniert und was nicht.
+\end{enumerate}
+\hinweis{\textbf{Lesepfad:} Abschnitt 2 beschreibt den Stand, Abschnitt 3 die Zeitsemantik, Abschnitte 4--6 die Architektur und Risiken. Für einen konkreten Test zunächst Abschnitt 8 lesen.}
+\clearpage
+
+\section{Motivation, Zweck und Systemgrenze}
+Ausgangspunkt ist die Frage, wie sich schleichende Überstunden und aus dem Blick geratene Feierabendgrenzen mit möglichst wenig Technik sichtbar machen lassen. Anders als bei einer zentralen Stempeluhr dient der Beacon lediglich als lokale Funkreferenz. Die Beschäftigten bzw. Nutzer entscheiden selbst über die Erfassung, Korrektur und Weitergabe ihrer Daten.
+
+\subsection{Entwurfsgrundsätze}
+\begin{itemize}
+\item \textbf{Persönlich statt zentral:} jedes Mobiltelefon führt sein eigenes Zeitkonto; der Beacon kennt weder Personen noch Buchungen.
+\item \textbf{Local First:} Berechnung, Warnung und Speicherung laufen lokal; Dropbox und E-Mail sind optionale, vom Nutzer eingerichtete Funktionen.
+\item \textbf{Minimalprinzip:} nur tatsächlich erforderliche Berechtigungen; keine GPS-Abfrage, keine App-Telemetrie. Rechte für Zusatzmodule erst bei Bedarf.
+\item \textbf{Ehrlichkeit der Semantik:} Funkempfang ist eine Beobachtung, keine Messung erbrachter Arbeit. Korrekturen und Erfassungslücken sind sichtbar zu machen.
+\item \textbf{Pragmatischer Umfang:} zunächst eigene Geräte und Freunde, keine Zusicherung eines produktionsreifen Betriebs, kein Arbeitgeber-Dashboard.
+\end{itemize}
+
+\subsection{One-to-many statt Einzelverbindung}
+\begin{center}
+\begin{tikzpicture}
+\node[component,minimum width=35mm] (b) at (0,0) {ESP32\\UUID / Major / Minor};
+\node[component,minimum width=38mm] (x) at (6,1.3) {Smartphone A\\persönliche Daten};
+\node[component,minimum width=38mm] (y) at (6,0) {Smartphone B\\persönliche Daten};
+\node[component,minimum width=38mm] (z) at (6,-1.3) {Smartphone C\\persönliche Daten};
+\node[external,minimum width=35mm] (a) at (11,1.3) {Exportziel A};
+\node[external,minimum width=35mm] (c) at (11,0) {Exportziel B};
+\node[external,minimum width=35mm] (d) at (11,-1.3) {Exportziel C};
+\draw[optional] (b.east) -- (x.west);
+\draw[optional] (b.east) -- node[above,font=\footnotesize]{Broadcast} (y.west);
+\draw[optional] (b.east) -- (z.west);
+\draw[optional] (x) -- (a);
+\draw[optional] (y) -- (c);
+\draw[optional] (z) -- (d);
+\end{tikzpicture}
+
+{\small\textcolor{obgray}{Abb. 1: Ein Sender, unabhängige Empfänger; gestrichelte Exporte sind optional.}}
+\end{center}
+Die Anzahl der empfangenden Smartphones ist nicht durch eine Liste gleichzeitiger BLE-Verbindungen begrenzt. Eine garantierte maximale Nutzerzahl oder Reichweite ist nicht ermittelt. Es wird nicht automatisch eine gemeinsame Uhr, Datenbank oder Abrechnung geschaffen.
+
+\subsection{Organisatorische Abgrenzung}
+Ein gemeinsamer Beacon darf nicht stillschweigend zur Erwartung führen, dass alle Anwesenden eine App installieren oder Monatsberichte abliefern. Freiwilligkeit, separate Datenbereiche und bewusst ausgelöste Weitergabe bleiben auch im Freundeskreis wesentlich. Eine spätere betriebliche Einführung wäre gesondert organisatorisch und rechtlich zu beurteilen; die Technik allein beantwortet diese Fragen nicht.
+
+\clearpage
+\section{Reifegrad und Projektverlauf}
+\begin{tabularx}{\linewidth}{@{}P{34mm}P{29mm}Y@{}}
+\toprule
+Komponente & Version & Nachgewiesener Stand / Grenze\\
+\midrule
+ESP32-Firmware & 0.1.0-heart & \status{Erprobt:} M5Stack Atom Matrix, iBeacon-Empfang und pulsierendes LED-Herz. Kein Nachweis eines Dauerbetriebs unter allen Randbedingungen.\\
+Android Java & 0.1.3 / Build 4 & \status{Referenz-APK:} signiert, bisheriger Teststand; 40 JVM-Prüfungen. Korrektur, Monats-CSV, Warnung. Keine generelle Zuverlässigkeitszusicherung.\\
+Android Kotlin/Rust & 0.1.4-dev / Build 5 & \warn{Migrationskandidat:} signiert, ARM64, Kotlin und Rust integriert; Geräte- und Update-Migrationstest offen.\\
+Rust-Core & 0.1.4 & 19 erfolgreiche Rust-Prüfungen; zuvor sechs Kotlin/JVM-Host-Prüfgruppen. SQLite, CSV, Migration und Korrekturhistorie.\\
+iOS SwiftUI & 0.1.0-dev & \warn{Experiment:} Quellprototyp vorhanden, noch kein Xcode-Build, keine IPA, kein iPhone-Gerätetest.\\
+Zielrelease & 0.2.0 & \warn{Entwurf:} weitere Module, Freigabe erst nach Verifikation.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Entwicklungserfahrungen}
+\begin{tabularx}{\linewidth}{@{}P{40mm}Y@{}}
+\toprule
+Beobachtung & Konsequenz / Lernpunkt\\
+\midrule
+USB-Verbindung und Flashen & Historischer Python-2-Interpreter, fehlender USB-Port, FTDI-Treiberfreigabe und Ausfall bei hoher Baudrate. Zuverlässige Datenkabel, Python-3-Umgebung und niedrige Baudrate als Diagnoseweg.\\
+Anwesenheit zunächst 0:00 h & Pauschale von 45 Minuten wurde sofort abgezogen. Seit 0.1.1 konfigurierbare Pausenschwelle; Standard 360 Minuten.\\
+Korrekturen und Summen & Historische Korrektur muss Dashboard, Nettozeit, Aggregation und Monats-CSV aus denselben Daten aktualisieren. Korrekturhistorie im Rust-Core verbessert Nachvollziehbarkeit.\\
+Versionsführung & Buildnummer und Signaturkompatibilität sind für Updates ebenso wichtig wie eigentliche Funktionen. Versionsanzeige im neuen Dashboard.\\
+Migration weg von Java & Gemeinsame Fachlogik statt Doppelimplementierung. Kompilierung beweist noch nicht zuverlässigen Hintergrundbetrieb auf Endgeräten.\\
+\bottomrule
+\end{tabularx}
+\hinweis{\textbf{Aktueller Schwerpunkt:} Der Funktionsumfang von 0.1.3 soll zunächst auf der Zielarchitektur zuverlässig laufen. Die Entwicklung optionaler Module darf ausstehende Praxis- und Migrationsprüfungen nicht verdecken.}
+
+\clearpage
+\section{Anwesenheitsmodell und Warnlogik}
+\subsection{Bestehende Zeitrechnung}
+Für jeden lokalen Kalendertag sei $F$ der erste und $L$ der letzte gespeicherte positive Empfang. Mit der Pausenschwelle $S$, der pauschalen Pause $P$ und der Netto-Warnschwelle $W$ (alle Dauern in Minuten) gilt:
+\[
+  B=\max(0,L-F),\qquad
+  P_{\mathrm{eff}}=\begin{cases}0 & B<S\\ P & B\ge S\end{cases},
+  \qquad N=\max(0,B-P_{\mathrm{eff}}).
+\]
+Standard: $S=360$, $P=45$, $W=570$. Die Warnung erfolgt bei einem positiven Empfang mit $N\ge W$ und noch nicht ausgelöstem Tagesalarm. Bei Standardparametern beträgt die Bruttozeit am Warnpunkt 615 Minuten. Der Sprung an der Pausenschwelle ist beabsichtigt -- aber keine Messung einer realen Pause.
+
+\begin{tabularx}{\linewidth}{@{}P{22mm}P{28mm}P{28mm}Y@{}}
+\toprule
+Uhrzeit & Brutto & Netto & Bedeutung\\
+\midrule
+08:00 & 0:00 & 0:00 & First Seen\\
+13:59 & 5:59 & 5:59 & Noch kein Pauschalabzug\\
+14:00 & 6:00 & 5:15 & Pauschale von 45 Minuten angewendet\\
+18:15 & 10:15 & 9:30 & Warnschwelle erreicht\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.43cm]
+\draw[->,draw=obgray] (0,0) -- (11.4,0) node[right,font=\footnotesize]{Brutto (h)};
+\draw[->,draw=obgray] (0,0) -- (0,11) node[above,font=\footnotesize]{Netto (h)};
+\foreach \x in {0,2,4,6,8,10} {\draw[obgray] (\x,0.12)--(\x,-0.12) node[below,font=\footnotesize]{\x};}
+\foreach \y in {2,4,6,8,10} {\draw[obgray] (0.12,\y)--(-0.12,\y) node[left,font=\footnotesize]{\y};}
+\draw[obgray,densely dashed] (0,9.5)--(10.25,9.5)--(10.25,0);
+\draw[obgreen,very thick] (0,0)--(6,6);
+\draw[obgreen,thick,densely dotted] (6,6)--(6,5.25);
+\draw[obgreen,very thick] (6,5.25)--(10.9,10.15);
+\filldraw[fill=white,draw=obgreen] (6,6) circle[radius=2pt];
+\fill[obgreen] (6,5.25) circle[radius=2pt];
+\fill[obamber] (10.25,9.5) circle[radius=2.3pt];
+\node[font=\footnotesize,anchor=south east,text=obamber] at (10.15,9.5) {Warnung 9:30};
+\node[font=\footnotesize,anchor=west,text=obgray] at (6.2,4.7) {Pausenabzug};
+\end{tikzpicture}
+
+{\small\textcolor{obgray}{Abb. 2: Rechenmodell mit Standardwerten; keine tatsächliche Arbeitszeitmessung.}}
+\end{center}
+
+\subsection{Fachliche Grenzen und Zielmodell}
+Bei Rückkehr am selben Tag bleibt First Seen bestehen. Besorgungen, externe Meetings und Unterbrechungen liegen daher innerhalb der Brutto-Spanne. Bei Funk- oder Stromausfall läuft Last Seen nicht künstlich weiter. Das Ausbleiben des Signals ist jedoch keine sichere Aussage über Abwesenheit. Im Zielmodell sollen unterscheidbare Intervalle und Erfassungsquellen (BLE, NFC, manuell) diese Schwäche reduzieren; überlappende Zonen werden vereinigt, tatsächliche Pausen dürfen nicht doppelt abgezogen werden. Historische Daten behalten ihre erkennbare First-/Last-Seen-Semantik.
+
+\clearpage
+\section{Systemarchitektur und Schnittstellen}
+\subsection{Verantwortlichkeiten}
+\begin{center}
+\begin{tikzpicture}
+\node[component,minimum width=42mm] (b) at (0,0) {ESP32 / C++\\iBeacon-Broadcast};
+\node[component,minimum width=47mm] (a) at (-3,-1.9) {Android / Kotlin\\BLE, NFC, UI, Lifecycle};
+\node[external,minimum width=47mm] (i) at (3,-1.9) {iOS / SwiftUI\\Plattformadapter (Ziel)};
+\node[component,minimum width=65mm] (f) at (0,-3.6) {UniFFI-Schnittstelle};
+\node[component,minimum width=65mm] (r) at (0,-5.1) {Rust-Core\\Berechnung, Warnung, CSV, Korrekturen};
+\node[component,minimum width=45mm] (s) at (-3,-6.8) {SQLite\\lokale Daten};
+\node[external,minimum width=45mm] (e) at (3,-6.8) {Exportmodell\\native Datei-/Cloudadapter};
+\draw[flow] (b.south) -- (a.north);
+\draw[optional] (b.south) -- (i.north);
+\draw[flow] (a) -- (f);
+\draw[optional] (i) -- (f);
+\draw[flow] (f) -- (r);
+\draw[flow] (r) -- (s);
+\draw[flow] (r) -- (e);
+\end{tikzpicture}
+
+{\small\textcolor{obgray}{Abb. 3: Zielarchitektur. iOS-Anbindung gestrichelt: noch nicht integriert; NFC und erweiterte Exporte sind geplant.}}
+\end{center}
+Der ESP32 erzeugt kein persönliches Datum. Der BLE-Adapter identifiziert passende Pakete; Betriebssystemrechte und Lebenszyklus gehören ausschließlich zur Plattform. Rust kapselt fachliche Entscheidungen, SQLite und gemeinsame Exportmodelle. Die UI verwendet denselben führenden Zustand wie der Dienst. Der bestehende Java-Teststand bleibt separat als Referenz.
+
+\subsection{Hardware und Funkformat}
+\begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}
+\toprule
+Hardware & M5Stack ATOM Matrix, ESP32-PICO-D4, 4 MB Flash, 5 $\times$ 5 RGB-Matrix, USB-Versorgung\\
+iBeacon-Kennung & \texttt{42A00000-2026-4000-8000-000000000001}\\
+Major / Minor & 1 / 1; Apple Manufacturer ID 0x004C\\
+Intervall & circa 500 ms; Sendeleistung 0 dBm angefordert, Measured Power $-59$ dBm (vorläufig)\\
+Heartbeat & Kleines grün pulsierendes Herz. Belegt die Aktivität der Firmware-Schleife, nicht den Empfang auf einem Smartphone.\\
+\bottomrule
+\end{tabularx}
+Verbindungslose Aussendung; Name OfficeBeacon in der Scan Response. Die App 0.1.3 filtert UUID, Major/Minor und Mindest-RSSI. Bei einer abweichenden UUID muss derzeit der App-Filter im Quellcode angepasst und die App neu gebaut werden. Mehrere konfigurierbare Kennungen folgen erst im Zielmodell.
+
+\clearpage
+\section{Datenhaltung, Migration und Export}
+\subsection{Bestehendes Modell und Datenschutz}
+Der Java-Stand speichert Tagesdaten in privaten App-Daten (SharedPreferences). Pro Datum: First/Last Seen, historische Pausenparameter, Netto-Warnschwelle, Alarm- und Mailflags. Die Kotlin/Rust-Migration importiert historische Datensätze atomar in SQLite und belässt den Altbestand; neue Buchungen folgen dem neuen Store. Historische Zeitzonen sind nicht immer eindeutig rekonstruierbar. Ein Downgrade übernimmt neue SQLite-Daten nicht automatisch.
+
+\begin{center}
+\begin{tikzpicture}
+\node[component,minimum width=40mm] (s) at (0,0) {Lokale Tagesdaten\\führender Bestand};
+\node[component,minimum width=34mm] (c) at (5.4,0) {Monats-CSV\\neu generieren};
+\node[external,minimum width=38mm] (d) at (10.6,0) {Persönliches\\Dropbox-Ziel};
+\draw[flow] (s) -- (c);
+\draw[optional] (c) -- node[above,font=\footnotesize]{Upload} (d);
+\node[external,minimum width=40mm] (m) at (5.4,-1.5) {Manueller CSV-Export};
+\draw[flow] (s.south) |- (m.west);
+\end{tikzpicture}
+
+{\small\textcolor{obgray}{Abb. 4: Datenhoheit auf dem Smartphone; kein Rückkanal von Dropbox in die Datenbank.}}
+\end{center}
+Format: UTF-8, Semikolon, eine Zeile pro Tag. Monatsdateien z.B. \path{2026/OfficeBeacon_2026-12.csv}; geänderte Monate werden vollständig neu erzeugt und überschrieben, unveränderte per Hash übersprungen. Tages- und Monatssummen werden aus Originaldaten abgeleitet. Internet-Ausfall löscht lokale Daten nicht; späterer Sync-Versuch.
+
+\hinweis{\textbf{Kritischer Stolperstein:} Für jede Installation getrennte Dropbox-Konten oder getrennte App-Ordner verwenden. Bei gemeinsamem Ziel überschreiben sich gleichnamige Monatsdateien; keine Mehrgeräte-Zusammenführung, keine Rücksynchronisation und derzeit kein vollständiges Wiederherstellungsverfahren. CSV allein ist kein vollständiges Backup.}
+
+\subsection{Backup und Update als Freigabeschwerpunkt}
+\begin{enumerate}
+\item Vor einem Update Erfassung stoppen, CSV sichern und Dropbox-Abgleich überprüfen.
+\item Signiertes Update mit identischem Paketnamen installieren; nicht deinstallieren. Android-Keystore und lokale Daten wären sonst gefährdet.
+\item Vor und nach Migration Datensätze, Pausenparameter, Alarmflags, Korrekturen, Einstellungen und Sync-Ziel vergleichen und Prüfergebnis dokumentieren.
+\item Als Ziel: versioniertes lokales Backup-/Restore-Verfahren mit Schema- und Integritätsprüfung, getrennte Ziele pro Installation und bewusster Restore. Zugangsdaten nicht im Klartext exportieren. Rückweg erst nach Test freigeben.
+\end{enumerate}
+Optionaler Dropbox-Zugriff über OAuth/PKCE mit beschränktem App-Folder-Zugriff; E-Mail über TLS-SMTP und ein App-Passwort. Sensible lokale Credentials sind mittels Android-Keystore geschützt. Keine kryptografische Arbeitszeitbeweiskette: Signaturen würden die tatsächliche Arbeit nicht belegen.
+
+\clearpage
+\section{Minimalprinzip, Betrieb und Risikobetrachtung}
+\subsection{Bekanntes Defizit: Standortrechte ohne GPS-Abfrage}
+Android 0.1.3 und 0.1.4-dev nutzen keinen GPS-Standort, fragen jedoch wegen des bisherigen iBeacon-Scans Standortrechte einschließlich Hintergrundstandort an. Ziel ist eine BLE-Präsenz ohne Standortberechtigung über den Companion Device Manager (CDM). Einmalige Systemzuordnung sowie Ereignisse bei Reichweiteneintritt/-austritt sollen erprobt werden. Je nach System kann die Suche aktivierte Standortdienste voraussetzen. Das Flag \texttt{neverForLocation} ist keine pauschale Lösung: bestimmte Beacon-Pakete können gefiltert werden, und die Ableitung physischer Orte ist für die Deklaration relevant. CDM-Eignung, dauerhafte Geräteidentität, Mehrfachbeacons und Latenz sind offen. Keine stillschweigende Rechteausweitung; bei Ungeeignetheit NFC und manuelle Erfassung als geplante Alternativen. iOS separat bewerten.
+
+\subsection{Pragmatisches Risikoregister}
+\small
+\begin{tabularx}{\linewidth}{@{}P{10mm}P{40mm}Y P{20mm}@{}}
+\toprule
+ID & Risiko / Auswirkung & Gegenmaßnahme und Prüfung & Prio.\\
+\midrule
+R01 & Hintergrundscan fällt aus: fehlende Zeiten oder Warnung & Gesperrten Bildschirm, Akkuoptimierung, Neustart, Bluetooth aus/an und Rechteentzug prüfen; sichtbare Erfassungslücken statt falscher Sicherheit. & Hoch\\
+R02 & Standortrechte: Akzeptanz und Verfügbarkeit & CDM-Machbarkeitstest; Rechte minimieren und nachvollziehbar erklären; manueller/NFC-Fallback. & Hoch\\
+R03 & Geteiltes Dropbox-Ziel: Überschreiben & Eigene Ziele, Setup-Hinweis, getrennte Testkonten; Backup und Wiederherstellung erproben. & Hoch\\
+R04 & Falsche Anwesenheitssemantik: Über-/Unterzählung & First-/Last-Seen als Schätzung, Session-Modell, Korrektur, Tageswechsel und Warnregeln prüfen. & Hoch\\
+R05 & Migration / Deinstallation: Datenverlust & In-place Update, Backup, transaktionaler Import, Vergleich vor/nach Update; kein ungeprüftes Downgrade. & Hoch\\
+R06 & Beacon-Ausfall oder Spoofing: falsches Bild & Unbekannte Signale filtern, keine Authentizitätsgarantie; Status und Batterietelemetrie soweit verfügbar; Funkstille nicht als Feierabend interpretieren. & Mittel\\
+R07 & Sozialer Druck und ungewollte Datenweitergabe & Freiwilligkeit, keine zentrale Sicht, separate Ziele, Vorschau und explizite Exportfreigabe. & Hoch\\
+R08 & Scope Creep / ungeprüfte Module & Kernfunktion und Feldtest zuerst; Zusatzmodule nur bei tatsächlichem Bedarf. & Hoch\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+Die Prioritäten sind qualitative Entwicklungsprioritäten, keine formale HARA, kein Safety Case und keine quantifizierte Risikobewertung.
+
+\clearpage
+\section{Zielumfang und Prioritäten}
+\subsection{Kern vor Komfort}
+Der persönliche Einsatz erlaubt Experimente ohne kommerziellen Supportdruck. Gerade bei Freunden darf das Setup jedoch nicht an Berechtigungen, Akku-Einstellungen oder kaputter Dateisynchronisation scheitern. Deshalb werden die bisherigen Roadmap-Ziele nicht als zugesagte Termine interpretiert: erst der Alltagsloop, dann optionale Module.
+
+\begin{tabularx}{\linewidth}{@{}P{28mm}P{42mm}Y@{}}
+\toprule
+Priorität & Modul & Ziel und Abgrenzung\\
+\midrule
+P0 & Presence / Protection & Robuste Hintergrundpräsenz, korrekte Zeitwerte, lokale Warnung; CDM, Migration und sichere Export-/Backup-Wege.\\
+P1 & Mehrere Arbeitsorte & Beacon-Suche, Büro/Stockwerke/Homeoffice, keine Doppelzählung, getrennte CSV-Ausweisung, konfigurierbare Reichweite.\\
+P1 & NFC / Reise & Manuelle Alternative; Dienstreise separat erfassen, konfigurierbare 11:30-/12:00-Warnung. Persönliche Settings, keine rechtliche Ausnahmefeststellung.\\
+P2 & Projects & Frei konfigurierbare NFC-Tags für Projektwechsel, unabhängige Zeitkonten und Korrekturen, optionale Tätigkeitsbeschreibung. Ohne Projekte bleibt die einfache Oberfläche.\\
+P2 & Journal & Mehrere Text-/Audionotizen je Projekt, lokaler Standard, spätere Transkription optional. Mikrofon nur bei bewusster Aufnahme.\\
+P2 & Exchange & Anpassbare PDF-Berichte und CSV-Feldmapping, Vorschau und manuelle Freigabe; keine automatische Arbeitgeberübermittlung.\\
+P2 & Beacon Health & Optionales Batteriesymbol, Status je Beacon, Warnung bei verwertbaren Daten; USB-Geräte ohne Batterieanzeige.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Batteriestatus und generische ESP32-Library}
+Das iBeacon-Format umfasst keine standardisierte Batterieinformation. Eddystone-TLM (Spannung), Herstellerdaten oder der BLE Battery Service können zusätzliche Werte bereitstellen, sofern eindeutige Zuordnung und Empfang unter dem Minimalprinzip möglich sind. Fehlende Werte bleiben unbekannt. Prozent-Schwellwerte 20/10\,\% sind ein Vorschlag, Spannungsschwellen gerätespezifisch. Der vorhandene USB-ATOM liefert keine Batteriemessung.
+
+Eine unabhängige C++/Arduino-ESP32-Library soll als Spin-off aus dem Beacon-Code extrahiert werden: konfigurierbare Kennung, Broadcast-Parameter, Start/Stop, optionaler Status; keine LED-, Display- oder Sensorabhängigkeit. Bilderrahmen, Wetterstationen oder andere BLE-fähige ESP32 können so zusätzliche Ortsreferenz werden. Koexistenz mit WLAN und vorhandenen BLE-Ressourcen ist zu testen; Bibliothekslizenz und eigenständige Versionierung klären. Die bestehende Referenzfirmware bleibt unverändert, bis die Extraktion verifiziert ist.
+
+\clearpage
+\section{Installation, Bedienung und Verifikation}
+\subsection{Schnellstart (heutiger Stand)}
+\begin{enumerate}
+\item \textbf{Beacon:} ATOM Matrix (ESP32-PICO-D4) mit USB-Datenkabel anschließen. Python-3-\texttt{venv} mit esptool, passenden seriellen Port ermitteln. Kombiniertes Image \path{OfficeBeacon-heart.bin} an Adresse \texttt{0x0} flashen; vorhandene Firmware wird überschrieben. Bei Problemen Port, Treiber und Kabel prüfen, 115200 Baud verwenden. Anleitung: \repo{beacon/README.md}{Beacon-README}.
+\item \textbf{Android:} Als bisherigen Referenzstand \repo{android/releases/OfficeBeacon-0.1.3.apk}{APK 0.1.3} installieren (Android 12+), Erfassung starten, aktuelle Bluetooth-, Standort- und Benachrichtigungsrechte erteilen. Benötigte Ausnahme der Akkuoptimierung nur bewusst setzen. Kein Pairing mit dem Beacon. Anleitung: \repo{android/README.md}{Android-README}.
+\item Erst lokal testen: Zustand im Büro, unverändertes First Seen, fortlaufendes Last Seen im Hintergrund, bei ungefähr zwei Minuten ohne Empfang Anzeige außerhalb der Reichweite. Alarmtest nutzen; bei echter niedrig eingestellter Schwelle kann der Tagesalarm schon verbraucht sein. Erst danach Dropbox oder Mail optional konfigurieren.
+\item \textbf{Migrationskandidat:} 0.1.4-dev nur auf ARM64 und nach Sicherung/Abschnitt 5 prüfen. APK-Signatur übereinstimmend; Gerätetest offen. \repo{android-kotlin/README.md}{Build-5-Anleitung}.
+\item \textbf{iOS:} experimenteller SwiftUI/CoreLocation-Prototyp, Mac/Xcode und eigenes Signing-Team für Entwicklungsbuild erforderlich. Es gibt keine installierbare IPA. \repo{ios/README.md}{iOS-README}.
+\end{enumerate}
+
+\subsection{Freigabekriterien für den privaten Kern}
+\small
+\begin{tabularx}{\linewidth}{@{}P{12mm}Y P{28mm}@{}}
+\toprule
+ID & Nachweis auf Testdaten bzw. Zielhardware & Stand\\
+\midrule
+V01 & Rust: Pausenschwelle, Warnung, Monatsgrenzen, Intervallvereinigung und Import korrekt. & 19 Tests bestanden\\
+V02 & Kotlin/FFI, native ARM64-Build, Signatur; Toolchain-Warnungen bewerten. & Host/Build geprüft\\
+V03 & Android: Hintergrund, Bildschirm aus, Neustart, Uhr-/Tageswechsel, Bluetooth aus/an, Rechteentzug, unterschiedliche Geräte. & Offen\\
+V04 & Reguläres Update mit historischen Tagen, Korrekturen, Settings, Mail-/Alarmflags und Dropbox-Konfiguration; Backup/Restore. & Offen\\
+V05 & CDM mit vorhandener Firmware ohne Standort-App-Berechtigung; Latenz, Wiederanlauf und Fehlerstatus. & Offen\\
+V06 & Zwei unabhängige Testinstallationen: getrennte Dropbox-Ziele, Offline/Retry, historische Korrektur und Monatswechsel. & Offen\\
+V07 & Warnung sichtbar/hörbar, optionale E-Mail, keine Doppelzählung oder falscher Nachweis bei Erfassungslücken. & Offen (Gerät)\\
+\bottomrule
+\end{tabularx}
+\normalsize
+Diese komprimierten Prüfpunkte ergänzen die detaillierten AC-01 bis AC-28 des \repo{docs/concept-0.2.0.md}{Zielkonzepts}; zusätzliche Module erhalten eigene Tests, bevor sie als verfügbar bezeichnet werden.
+
+\clearpage
+\section{Roadmap und Referenzen}
+\begin{tabularx}{\linewidth}{@{}P{30mm}Y@{}}
+\toprule
+Zielstand & Schwerpunkt (Planung, keine Terminzusage)\\
+\midrule
+0.1.4-dev & Referenzmigration verifizieren; signierter Build 5 bereits vorhanden. Praxis- und Datenerhaltungstests zuerst.\\
+0.1.5 & CDM-Machbarkeit, Backup-Schutz, mehrere Arbeitsorte/Beacons, Beacon Health; paralleler Library-Spin-off als Entwurf.\\
+0.1.6 & NFC, manuelle Erfassung, Reise- und Warnprofile.\\
+0.1.7 & Optionale Projektzeiten und getrennte Korrekturen.\\
+0.1.8 & Optionales Journal, Text- und Audio-Notizen; erst nach robustem Alltagsloop.\\
+0.2.0 & Konsolidierung, sichere Migration, geprüfter Kern und ausgewählte verifizierte Module (u.a. Exchange gemäß Zielkonzept); iOS separat nach Build/Gerätetest. Keine automatische Produkt- oder App-Store-Freigabe.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Configuration Management}
+Softwareversion, Buildcode, Commit, Prüfsummen und Signatur getrennt führen. Die publizierten BIN-/APK-Dateien und der Java-Referenzstand bleiben erhalten. Keine privaten Schlüssel, Tokens, App-Passwörter oder personenbezogenen Testdaten im Repository. Reproduzierbare Buildanleitungen liegen in den Komponenten-READMEs. Das öffentliche Repository enthält derzeit keine eigene Lizenzdatei; Rechte und Lizenzierung vor einer Weiterveröffentlichung oder eigenständigen Library-Freigabe klären.
+
+\subsection{Führende Projektreferenzen}
+\begin{itemize}
+\item \repo{README.md}{Projektbeschreibung (README)}, \repo{CHANGELOG.md}{Versionshistorie}, \repo{SHA256SUMS}{Prüfsummen}
+\item \repo{docs/architecture.md}{Architektur/Datenmodell Ist}, \repo{docs/target-architecture.md}{Zielarchitektur}, \repo{docs/concept-0.2.0.md}{Zielkonzept/Abnahmekriterien}
+\item \repo{docs/permissions.md}{Minimalprinzip und Companion Device Manager}, \repo{docs/beacon-health.md}{Beacon Health}, \repo{docs/beacon-library.md}{Library-Spin-off}
+\item \repo{core/README.md}{Rust-Core und Build}, \repo{core/verification/core-tests.txt}{Rust-Prüfprotokoll}, \repo{core/verification/kotlin-host.txt}{Host-Prüfprotokoll}, \repo{android-kotlin/verification/apk.txt}{APK-Prüfung}
+\end{itemize}
+
+\subsection{Technische und fachliche Verweise}
+\begin{itemize}
+\item Android Developers: \href{https://developer.android.com/develop/connectivity/bluetooth/bt-permissions}{Bluetooth-Berechtigungen}, \href{https://developer.android.com/reference/android/companion/CompanionDeviceManager}{CompanionDeviceManager}.
+\item Apple: \href{https://developer.apple.com/documentation/corelocation/determining-the-proximity-to-an-ibeacon-device}{CoreLocation/iBeacon}. Espressif: \href{https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/coexist.html}{WLAN/BLE-Koexistenz}.
+\item \href{https://github.com/google/eddystone/blob/master/eddystone-tlm/tlm-plain.md}{Eddystone-TLM}, \href{https://www.bluetooth.com/specifications/specs/battery-service/}{Bluetooth Battery Service}.
+\item \href{https://www.gesetze-im-internet.de/arbschg/}{Arbeitsschutzgesetz} und \href{https://www.gesetze-im-internet.de/arbzg/}{Arbeitszeitgesetz}: Orientierung am Schutzziel, keine Konformitätsaussage.
+\end{itemize}
+\end{document}
