@@ -32,6 +32,23 @@ Das technische Prinzip ist bewusst dezentral: Der Beacon liefert lediglich eine 
 | [Android](android/) | 0.1.3 (Build 4) | [Signierte APK](android/releases/OfficeBeacon-0.1.3.apk), Android 12+ |
 | [iOS](ios/) | 0.1.0-dev | Experimenteller SwiftUI/CoreLocation-Prototyp; noch kein verifiziertes iOS-Build |
 
+## Ausblick: OfficeBeacon 0.2.0 (Zielkonzept)
+
+Der derzeitige Teststand bleibt bewusst eine einfache persönliche Anwesenheitserfassung. Für eine erste konsolidierte Version 0.2.0 ist der modulare Ausbau geplant:
+
+| Modul | Geplanter Funktionsumfang |
+|---|---|
+| Presence | Freie Beacon-Suche, mehrere Arbeitsorte und Erfassungszonen, NFC für Dienstreisen sowie manuelle Zeitintervalle |
+| Protection | Konfigurierbare zweistufige Arbeitszeit- und Dienstreisewarnungen; übergreifendes Zeitkonto, Pausen- und Ruhezeithinweise |
+| Projects (optional) | Frei konfigurierbare NFC-Projektwechsel, unabhängige Projektzeiten, Tätigkeitsbeschreibungen und separate Korrekturen |
+| Journal (optional) | Beliebig viele Text- und Sprachnotizen je Projekt, Markdown-Export und spätere Transkription |
+
+Ohne aktivierte Projektfunktionen bleibt die bisherige einfache Zeiterfassungsansicht erhalten. Das Dashboard soll die aktuelle Version und Buildnummer anzeigen. Die Arbeitszeit bleibt die führende Größe für den Arbeitsschutz; Projektwechsel ändern sie nicht.
+
+**[Zielkonzept 0.2.0: Anforderungen, Architektur, Datenmodell, Roadmap und Akzeptanzkriterien](docs/concept-0.2.0.md)**
+
+Alle dort beschriebenen Erweiterungen sind geplant, nicht Bestandteil der verfügbaren APK 0.1.3.
+
 ## Prinzip
 
 ```mermaid

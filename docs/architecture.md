@@ -1,5 +1,7 @@
 # Architektur und Datenmodell
 
+Dieses Dokument beschreibt den vorhandenen Teststand Android 0.1.3. Für die geplanten modularen Erweiterungen siehe [Zielkonzept 0.2.0](concept-0.2.0.md).
+
 ## Verantwortlichkeiten
 
 | Element | Verantwortung | Keine Verantwortung |
