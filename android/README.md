@@ -3,10 +3,14 @@
 Native Android-App für den stationären M5Stack Atom Matrix.
 Android 12 (API 31) oder neuer. Kein Automate, Tasker, Home Assistant oder Node-RED.
 
+## Arbeitsschutz als Projektziel
+
+Die App ist eine persönliche Erinnerungshilfe zum Schutz vor überlangen Arbeitszeiten, orientiert an den Schutzzielen von ArbSchG und ArbZG. Standardmäßig warnt sie bei 9:30 Stunden geschätzter Netto-Anwesenheit. Diese Vorwarnung ist keine gesetzliche Grenze. Die pauschale Pausenberechnung ermöglicht lediglich eine Schätzung, nicht den Nachweis tatsächlich genommener Ruhepausen. Die App prüft derzeit weder die gesetzlichen Arbeitszeit-Ausgleichszeiträume noch die tägliche Ruhezeit. Weitere Hintergründe und Gesetzesverweise in der [Projektbeschreibung](../README.md#motivation-arbeitsschutz-statt-mitarbeiterüberwachung).
+
 ## Update von 0.1.0
 
 APK direkt über die installierte App installieren (nicht deinstallieren).
-Paketname und Signatur sind identisch; versionCode wurde auf 3 erhöht.
+Paketname und Signatur sind identisch; versionCode wurde auf 4 erhöht.
 Die neue App liest vorhandene Tagesdaten, Einstellungen und verschlüsselte
 Zugangsdaten unverändert. Für alte Tagesdaten ohne Pausenschwelle gilt
 der Standard 360 Minuten, weshalb Nettozeiten rückwirkend neu berechnet

@@ -1,10 +1,28 @@
 # OfficeBeacon
 
-**Personal presence-based timekeeping with a stationary BLE beacon.**
+**Arbeitsschutz im Alltag – persönliche, BLE-basierte Anwesenheitserfassung und Arbeitszeitwarnung.**
 
 OfficeBeacon ist ein kleiner Zeitgeber für das Büro – kein GPS-Tracker, keine zentrale Mitarbeiterüberwachung und keine Stempeluhr, die einen Server benötigt. Ein stationärer ESP32 sendet regelmäßig eine iBeacon-Kennung aus. Das eigene Smartphone erkennt diese Kennung und erfasst lokal den ersten und letzten Empfang eines Kalendertags. Die Zeitmessung erfolgt also am Smartphone, nicht am ESP32.
 
 Ursprünglich entstand das Projekt, um die eigene Anwesenheit im Büro möglichst unaufdringlich aufzuzeichnen und rechtzeitig an den Feierabend erinnert zu werden. Es benötigt weder Home Assistant noch Node-RED oder eine externe Automatisierungs-App.
+
+## Motivation: Arbeitsschutz statt Mitarbeiterüberwachung
+
+Der Kerngedanke von OfficeBeacon ist nicht die Optimierung der Arbeitsleistung oder die Kontrolle von Mitarbeitenden, sondern der **präventive Schutz vor überlangen Arbeitszeiten**. Arbeitszeitgrenzen, Pausen und ausreichende Erholungszeiten sind keine bloßen administrativen Vorgaben. Sie dienen dem Schutz der Gesundheit und der Sicherheit der Beschäftigten. Gerade im Büro und im Homeoffice können klare zeitliche Grenzen im Arbeitsalltag leicht aus dem Blick geraten.
+
+Das Projekt orientiert sich daher an den Schutzzielen des deutschen [Arbeitsschutzgesetzes (ArbSchG), § 1](https://www.gesetze-im-internet.de/arbschg/__1.html), und insbesondere des [Arbeitszeitgesetzes (ArbZG), § 1](https://www.gesetze-im-internet.de/arbzg/__1.html). Dazu gehören im gesetzlichen Regelfall:
+
+| Schutzziel | Gesetzliche Grundlage | Bezug zu OfficeBeacon |
+|---|---|---|
+| Begrenzung der werktäglichen Arbeitszeit | [§ 3 ArbZG](https://www.gesetze-im-internet.de/arbzg/__3.html): grundsätzlich 8 Stunden, Verlängerung bis 10 Stunden unter Ausgleichsbedingung | Persönliche, konfigurierbare Vorwarnung, standardmäßig bei 9:30 Stunden geschätzter Netto-Anwesenheit |
+| Erholung während der Arbeit | [§ 4 ArbZG](https://www.gesetze-im-internet.de/arbzg/__4.html): mindestens 30 Minuten bei mehr als 6 bis 9 Stunden Arbeitszeit, 45 Minuten bei mehr als 9 Stunden; maximal 6 Stunden ununterbrochen | Derzeit konfigurierbarer pauschaler Abzug als Rechenhilfe, keine Messung tatsächlicher Pausen |
+| Erholung zwischen Arbeitstagen | [§ 5 ArbZG](https://www.gesetze-im-internet.de/arbzg/__5.html): grundsätzlich 11 Stunden ununterbrochene Ruhezeit | Prüfung und Vorwarnung als mögliche zukünftige Funktion; derzeit nicht implementiert |
+
+OfficeBeacon soll rechtzeitig dazu anregen, die eigene Arbeitsbelastung zu reflektieren und gegebenenfalls Feierabend zu machen. Die Warnschwelle von 9:30 Stunden ist eine bewusst gewählte Vorwarnung, keine gesetzliche Arbeitszeitgrenze. Die geltenden Ausnahmen, abweichenden Regelungen und Ausgleichszeiträume werden von der App derzeit nicht ausgewertet.
+
+**Abgrenzung:** Anwesenheit ist nicht automatisch Arbeitszeit. Ein iBeacon erkennt weder tatsächlich erbrachte Arbeit noch die Einhaltung einer Ruhepause. Ein pauschaler Abzug von 45 Minuten belegt keine tatsächlich gewährte oder genommene Pause. Auch Arbeitszeiten außerhalb der Funkreichweite, bei anderen Arbeitgebern oder bei nicht erfasstem Homeoffice können fehlen. Die aktuelle Version ist daher eine persönliche Präventions- und Erinnerungshilfe, kein vollständiger arbeitsrechtlicher Konformitätsnachweis und kein Ersatz für die arbeitgeberseitigen Pflichten zur Arbeitszeiterfassung und zum Arbeitsschutz.
+
+Das technische Prinzip ist bewusst dezentral: Der Beacon liefert lediglich eine Ortsreferenz; persönliche Zeitdaten und Warnungen werden auf dem Smartphone der jeweiligen Person verarbeitet. Freiwillige, selbstbestimmte Nutzung und persönliche Datenhoheit stehen im Vordergrund.
 
 ## Komponenten und Stand
 
