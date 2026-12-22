@@ -14,7 +14,7 @@ OfficeBeacon soll Beschäftigte beim persönlichen Arbeitsschutz und bei der Dok
 - Manuelle Korrekturen sind ein regulärer Bestandteil des Systems, nicht ein Ausnahmefall.
 - Anwesenheit, tatsächliche Arbeitszeit, Reisezeit, Projektzeit und Pausen sind fachlich unterschiedliche Größen. Die App darf keine Arbeitsleistung oder rechtskonforme Arbeitszeit aus bloßer Funkanwesenheit ableiten.
 
-## 2. Systemarchitektur: vier Module
+## 2. Systemarchitektur: fünf Module
 
 | Modul | Aufgabe | Aktivierung |
 |---|---|---|
@@ -22,6 +22,7 @@ OfficeBeacon soll Beschäftigte beim persönlichen Arbeitsschutz und bei der Dok
 | Protection | Persönliche Warnprofile, Pausen- und Ruhezeithinweise | Konfigurierbar, standardmäßig aktiv |
 | Projects | Unabhängige Projektintervalle, Projektwechsel und Tätigkeitsbeschreibungen | Nur bei Projektkonfiguration und Aktivierung |
 | Journal | Beliebig viele Text- und Audio-Projektnotizen, spätere Transkription | Optional pro Nutzung |
+| Exchange | Konfigurierbare PDF-Berichte, CSV-Exportprofile und vorbereitete Datenübergabe an Fremdsysteme | Optional, manuell ausgelöst |
 
 ```mermaid
 flowchart TD
@@ -39,8 +40,12 @@ flowchart TD
   Q --> S
   J --> S
   S -. "optional" .-> D["Dropbox: Monats-CSV / Notizen"]
+  S --> EX["Exchange: Exportprofile / Bericht"]
+  EX -. "bewusst freigeben" .-> OUT["PDF / CSV für Import"]
   W --> T["Lokaler Alarm / optionale E-Mail"]
 ```
+
+Die technische [Zielarchitektur](target-architecture.md) sieht für 0.2.0 einen gemeinsamen Rust-Kern mit nativer Kotlin-App statt Java sowie Swift-/SwiftUI-Anbindung vor. Die bestehende C++-Firmware bleibt unverändert. Die Architekturentscheidung, Datenmigration und Verifikation sind dort detailliert beschrieben.
 
 Der stationäre ESP32 liefert ausschließlich eine Ortsreferenz. Alle Zeitstempel, Berechnungen, Identitäten und Warnungen liegen auf dem jeweiligen Smartphone.
 
@@ -229,19 +234,49 @@ Stattdessen:
 
 Die Änderungshistorie ist eine Nachvollziehbarkeitshilfe, keine unveränderliche Beweiskette. Übliche Sicherheitsmaßnahmen (APK-Signierung, Schutz von Zugangsdaten, TLS und technische Dropbox-Änderungserkennung) bleiben unberührt.
 
-## 10. Entwicklungsreihenfolge (Vorschlag, keine zugesagten Releases)
+### 9.4 Exchange: anpassbare Berichte und Datenexporte
+
+OfficeBeacon erhebt persönliche Daten auf dem eigenen Smartphone. Das optionale Austauschmodul macht diese Daten für reguläre Arbeitszeit-, Projekt- und ERP-Systeme nutzbar, ohne eine vorgeschriebene betriebliche Schnittstelle vorzutäuschen oder den persönlichen Datenbestand vollständig weiterzugeben. Der bereits vorhandene monatliche Dropbox-Export bleibt getrennt vom manuellen Austausch.
+
+| Exportzweck | Zielumfang 0.2.0 | Weiterentwicklung |
+|---|---|---|
+| Persönliches Archiv | Monats-CSV, Markdown-Notizen und optional Audio | Optional umfangreichere Archivformate |
+| Arbeitszeit-/Tätigkeitsnachweis | Lesbarer, anpassbarer PDF-Bericht | Weitere Layouts nach Bedarf |
+| Import in bestehende Systeme | Frei konfigurierbares CSV-Feldmapping | XLSX, JSON, XML und konkrete Anbieterprofile nach Spezifikation |
+
+**Exportprofile:** Mehrere benannte Profile erstellen, speichern, bearbeiten und optional als versionierte JSON-Konfiguration ohne Geheimnisse importieren/exportieren. Ein Unternehmen kann ein Profil bereitstellen; Anwender entscheiden selbst, ob und wann sie es nutzen. Parameter: Datenbereich (Arbeitszeiten/Projekte), Zeitraum, Felder, Reihenfolge, Zielfeldnamen, Kopfzeile, feste Werte (z. B. Personalnummer, Kostenstelle), Datums- und Zeitformat, Minuten/HH:mm/Dezimalstunden, Rundungsregel mit Vorschau, Dezimaltrennzeichen, CSV-Trennzeichen, Kodierung und Zeilenenden. Keine beliebig ausführbaren Vorlagenskripte. Fehlende Pflichtfelder, ungültige Zuordnungen oder nicht darstellbare Werte werden vor dem Export gemeldet. Die fachlichen Originaldaten werden nicht durch Export-Rundung verändert.
+
+| OfficeBeacon-Feld | Beispiel-Zielfeld |
+|---|---|
+| Datum | WORK_DATE |
+| Arbeitsbeginn | START_TIME |
+| Arbeitsende | END_TIME |
+| Pausenminuten | BREAK_MINUTES |
+| Nettoarbeitszeit | WORK_HOURS |
+| Projektkennung | PROJECT_ID |
+| Tätigkeitsbeschreibung | DESCRIPTION |
+
+Diese Feldnamen sind reine Beispiele, kein validiertes Herstellerformat. Tatsächliche Fremdsystemimporte müssen gegen eine konkrete Schnittstellenspezifikation und einen Testimport geprüft werden. Keine automatische Anbindung oder Behauptung einer generellen ERP-Kompatibilität.
+
+**PDF-Bericht:** Arbeitszeit- und separater Projekttätigkeitsnachweis, Zeitraum, optionale Name-/Firmenangaben, Logo (optional), Personalnummer, Arbeitsorte, Tagesdaten, Brutto/Pause/Netto, Summen, optional Projektübersicht, Soll-/Ist-Vergleich (soweit Sollzeit definiert), Korrekturvermerk und Unterschriftsfelder. Kopf-/Fußzeile und Seitenformat sind anpassbar; mehrseitige Tabellen bleiben lesbar. Keine Behauptung einer rechtsverbindlichen oder manipulationssicheren Bescheinigung.
+
+**Datenschutz und Bedienung:** Vorschau auf die konkreten zu übertragenden Daten, bewusste Freigabe, lokales Speichern oder Teilen mittels Systemdialog. Projektbeschreibungen, Journal, Audio, Sensor-IDs und andere private Metadaten standardmäßig ausgeschlossen; nur bewusst gewählte, zulässige Felder für einen konkreten Zweck. Keine automatische Übermittlung an Arbeitgeber/Kunden. CSV-Quoting, UTF-8 und sicherer Umgang mit tabellenkalkulationsgefährdenden Freitexten berücksichtigen; eine eventuell nötige Sanitierung muss mit dem Importprofil abgestimmt sein. Die angezeigten Berichtssummen müssen aus denselben fachlichen Daten stammen wie das Dashboard.
+
+Exchange ist optional und ändert weder Erfassungszustand noch Arbeitszeitwarnungen. Die Exportlogik verwendet das gemeinsame Rust-Daten-/Reportmodell; plattformnative PDF-Renderer und Systemdialoge übernehmen die Darstellung und Freigabe. Die [Zielarchitektur](target-architecture.md) definiert die Verantwortlichkeiten.
+
+## 10. Entwicklungsreihenfolge und nächster öffentlicher Funktionsrelease
 
 | Zielstand | Schwerpunkt |
 |---|---|
-| 0.1.4 | App-Version im Dashboard, Beacon-Suche, Registrierung und Mehrfachkonfiguration |
-| 0.1.5 | Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
-| 0.1.6 | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
-| 0.1.7 | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
-| 0.1.8 | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
-| 0.2.0 | Konsolidierte, getestete Module, Datenmigration, Dokumentation und Release |
-| Nachgelagert | Automatische Transkription, weitere Schutzprüfungen, iOS-Funktionsparität je nach Machbarkeit |
+| 0.1.4 (Entwicklung) | Rust-Core-/UniFFI-Machbarkeit, native Kotlin-Migration statt Java, Datenmigration, Referenztests und App-Version im Dashboard |
+| 0.1.5 (Entwicklung) | Beacon-Suche, Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
+| 0.1.6 (Entwicklung) | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
+| 0.1.7 (Entwicklung) | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
+| 0.1.8 (Entwicklung) | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
+| 0.2.0 (nächster öffentlicher Funktionsrelease) | Konsolidierte Rust-/Kotlin-Architektur, getestete Module einschließlich Exchange (PDF und konfigurierbare CSV-Profile), Datenmigration, Dokumentation und signierter Android-Release; iOS separat nach verifiziertem Build |
+| Nachgelagert | Automatische Transkription, weitere Schutzprüfungen, konkrete Fremdsystemprofile und zusätzliche XLSX-/JSON-/XML-Formate, iOS-Funktionsparität je nach Machbarkeit |
 
-Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrundbetrieb, NFC-Erkennung und Audioaufnahme dürfen nicht mit einer pauschalen Funktionsgarantie gleichgesetzt werden. iOS hat eigene technische und organisatorische Voraussetzungen; der vorliegende Prototyp ist keine veröffentlichungsfähige App.
+Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilensteine; kein Versprechen, sie einzeln öffentlich bereitzustellen. 0.2.0 ist der nächste geplante öffentliche Funktionsrelease; notwendige Fehlerkorrekturen am Teststand können hiervon getrennt bleiben. Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrundbetrieb, NFC-Erkennung und Audioaufnahme dürfen nicht mit einer pauschalen Funktionsgarantie gleichgesetzt werden. iOS hat eigene technische und organisatorische Voraussetzungen; der vorliegende Prototyp ist keine veröffentlichungsfähige App.
 
 ## 11. Vorläufige Akzeptanzkriterien
 
@@ -264,13 +299,21 @@ Die tatsächliche Plattformumsetzung muss verifiziert werden. Android-Hintergrun
 | AC-15 | Eine manuelle Zeitkorrektur erhält den ursprünglichen Wert in der Änderungshistorie, dokumentiert Änderungszeitpunkt und optionalen Grund und aktualisiert die betroffenen Auswertungen. |
 | AC-16 | Erfassungslücken und erkannte Uhrzeitsprünge werden nach technischer Machbarkeit als Plausibilitätshinweise angezeigt, nicht als vollständiger Nachweis ausgegeben. |
 | AC-17 | Persönlicher Export erfolgt ausschließlich unter Kontrolle des Nutzers, ohne automatische Arbeitgeberübermittlung. |
+| AC-18 | Arbeitszeit- und Projekt-CSV können durch getrennte Profile mit Feldreihenfolge, Zielfeldnamen, festen Werten und Zeit-/Datumsformat konfiguriert werden; Vorschau und Datei stimmen überein. |
+| AC-19 | PDF-Arbeitszeit- und Projektnachweise sind bei mehreren Seiten vollständig lesbar, korrekt summiert und enthalten nur bewusst ausgewählte Daten. |
+| AC-20 | Exportprofil kann ohne Zugangsdaten portabel ausgetauscht werden. Ungültige Mappings werden vor der Dateierstellung gemeldet. |
+| AC-21 | Export verändert weder Originalbuchungen noch Warnzustand; Rundung und Feldfilter gelten ausschließlich für die Exportdatei. |
+| AC-22 | Android-APK 0.2.0 nutzt den gemeinsamen Rust-Core und nativen Kotlin-Anwendungscode statt eigener Java-Fachlogik. Eine Referenztestreihe verifiziert dieselben Fachregeln wie der bisherige Teststand. |
+| AC-23 | Migration und in-place Update von 0.1.3 werden mit bestehenden Zeitdaten, Berechnungsparametern, Alarmflags und Dropbox-Konfiguration erfolgreich getestet; keine Daten gehen verloren oder werden dupliziert. |
+| AC-24 | Gemeinsamer Rust-Core und generierte Schnittstellen sind getrennt von Plattformhardware testbar; Android und iOS rufen dieselbe Fachlogik auf. iOS-Freigabe erst nach vollständiger eigener Prüfung. |
 
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
 - Behandlung von Reiseunterbrechungen und Abgrenzung zwischen Reisedauer und arbeitszeitrelevanter Reisezeit.
 - Automatische Zuordnung bei überlappenden Arbeitsorten, Einstellungen und Kalibrierung pro Beacon.
 - Format und Migrationsstrategie für die neuen CSV-Spalten; genaue Behandlung von Tages-/Zeitzonenübergängen.
-- Datenbanktechnologie, Backup/Wiederherstellung und optionaler Konfigurationsexport/-import.
+- SQLite-Schema, Backups/Wiederherstellung, UniFFI-Integrationsprüfung, tatsächliche Migration und optionaler Konfigurationsexport/-import.
+- Detaillierte PDF-Vorlagen, Exportprofil-Schema, konkrete Zielsystem-Spezifikationen, Rundung und Datenminimierung.
 - NFC- und Audio-Berechtigungen je Plattform, Format und maximale Länge von Audioaufnahmen.
 - Verfahren zur späteren Transkription, Löschung und Exportfreigabe für sensible Projekte.
 - Umfang der einfachen Änderungshistorie und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.

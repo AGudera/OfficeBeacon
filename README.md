@@ -56,6 +56,11 @@ Der derzeitige Teststand bleibt bewusst eine einfache persönliche Anwesenheitse
 | Protection | Konfigurierbare zweistufige Arbeitszeit- und Dienstreisewarnungen; übergreifendes Zeitkonto, Pausen- und Ruhezeithinweise |
 | Projects (optional) | Frei konfigurierbare NFC-Projektwechsel, unabhängige Projektzeiten, Tätigkeitsbeschreibungen und separate Korrekturen |
 | Journal (optional) | Beliebig viele Text- und Sprachnotizen je Projekt, Markdown-Export und spätere Transkription |
+| Exchange (optional) | Anpassbare PDF-Arbeitszeit-/Tätigkeitsnachweise und frei konfigurierbarer CSV-Export für Importe in bestehende Systeme |
+
+**Zielarchitektur:** Für den nächsten öffentlichen Funktionsrelease 0.2.0 wird ein gemeinsamer Rust-Kern mit nativer Kotlin-App (statt Java) und einer Swift-/SwiftUI-Anbindung für iOS geplant. Die erprobte ESP32-Firmware bleibt in C++. Der Rust-Kern bündelt die Fachlogik und das gemeinsame Daten-/Exportmodell; Bluetooth, NFC, Audio und die Betriebssystemintegration bleiben in den nativen Plattformadaptern. Die technische Integration, Datenmigration und tatsächliche Plattformfreigabe sind noch zu verifizieren. Siehe [Zielarchitektur und Migrationsentscheidung](docs/target-architecture.md).
+
+Exchange ergänzt die normale Monats-CSV-Sicherung um benannte Exportprofile mit Feldzuordnung, Zielfeldnamen, Datums-/Zeitformat, Vorschau und manueller Freigabe. PDF und konfigurierbare CSV sind im Zielrelease vorgesehen; spezielle Anbieterformate werden erst anhand realer Importspezifikationen geprüft. Persönliche Notizen und Audioinhalte bleiben standardmäßig von Arbeitgeber- und Kundenausgaben ausgeschlossen.
 
 Ohne aktivierte Projektfunktionen bleibt die bisherige einfache Zeiterfassungsansicht erhalten. Das Dashboard soll die aktuelle Version und Buildnummer anzeigen. Die Arbeitszeit bleibt die führende Größe für den Arbeitsschutz; Projektwechsel ändern sie nicht.
 
