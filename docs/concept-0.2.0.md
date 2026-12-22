@@ -99,6 +99,10 @@ Jede Buchung gibt klaren visuellen, akustischen oder haptischen Rückhalt (gesta
 - Tatsächlich erfasste Pausen dürfen nicht nochmals pauschal abgezogen werden. Die Art des Abzugs ist sichtbar. Spätere Änderungen von Parametern verändern nicht stillschweigend historische Daten.
 - Fehlende oder mehrdeutige Zeiten können gezielt korrigiert oder ergänzt werden.
 
+### 3.5 Optionale Beacon-Zustandsüberwachung
+
+Verfügbare Batterietelemetrie wird pro Beacon ausgewertet (Prozent, Spannung oder Hersteller-Low-Battery-Flag). Batteriewarnungen sind unabhängig vom Arbeitszeitkonto. Bei geeigneten Beacons erscheint ein kleines Batteriesymbol im Dashboard-Header mit Messwert; Detailstatus je Arbeitsort/Beacon sowie konfigurierbare Warnschwellen (Vorschlag 20 % / 10 %) mit lokaler Benachrichtigung. Keine Anzeige erfundener Ladezustände; ohne Telemetrie bleibt die Funktion ausgeblendet. iBeacon selbst liefert keine Batterieinformation. Passive zusätzliche BLE-Telemetrie hat Vorrang; GATT ist nur eine optionale, zu prüfende Alternative. Keine zusätzlichen Standortrechte. Siehe [Beacon-Zustandsüberwachung](beacon-health.md).
+
 ## 4. Protection: konfigurierbare Warnprofile
 
 | Kategorie / Messgröße | Vorwarnung | Hauptalarm |
@@ -270,7 +274,7 @@ Exchange ist optional und ändert weder Erfassungszustand noch Arbeitszeitwarnun
 | Zielstand | Schwerpunkt |
 |---|---|
 | 0.1.4 (Entwicklung) | Rust-Core-/UniFFI-Machbarkeit, native Kotlin-Migration statt Java, Datenmigration, Referenztests und App-Version im Dashboard |
-| 0.1.5 (Entwicklung) | Machbarkeitsprüfung standortberechtigungsfreier BLE-Präsenz (Companion Device Manager), Beacon-Suche, Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
+| 0.1.5 (Entwicklung) | Machbarkeitsprüfung standortberechtigungsfreier BLE-Präsenz (Companion Device Manager), Beacon-Suche, optionale Batteriewarnung/Beacon-Zustandsüberwachung, Arbeitsorte/Zonen, Homeoffice, unabhängige Zeitintervalle und migrationsfähiger CSV-Export |
 | 0.1.6 (Entwicklung) | NFC-Zuordnungen, manuelle Dienstreisen und Pausen, zweistufige Warnprofile |
 | 0.1.7 (Entwicklung) | Optionale Projektzeiten, NFC-Projektwechsel, getrennte Korrekturen und Projekt-CSV |
 | 0.1.8 (Entwicklung) | Text- und Audio-Projekttagebuch, Markdown-Export und optionale Audiodateien |
@@ -309,6 +313,7 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 | AC-24 | Gemeinsamer Rust-Core und generierte Schnittstellen sind getrennt von Plattformhardware testbar; Android und iOS rufen dieselbe Fachlogik auf. iOS-Freigabe erst nach vollständiger eigener Prüfung. |
 | AC-25 | Android-Zielbuild ohne Standortberechtigungen im Manifest und ohne Standort-Laufzeitdialog; keine GPS-Abfrage. Technische Eignung der Beacon-Präsenz über CDM einschließlich Hintergrundbetrieb, Ereignislatenz und Mehrfachbeacons auf realer Hardware geprüft. Bei Nichterfüllung Defizit offenhalten und keine standortberechtigungsfreie BLE-Erfassung behaupten. |
 | AC-26 | Optionale Rechte nur für bewusst genutzte Funktionen; verweigerte Rechte führen zu transparenten Einschränkungen, nicht zu erfundenen Zeitdaten. iOS separat verifizieren. |
+| AC-27 | Unterstützte, eindeutig zugeordnete Batterietelemetrie zeigt pro Beacon gültige Werte und löst konfigurierbare, nicht wiederholte lokale Warnungen aus; bei unbekannten/veralteten Daten eindeutiger Status ohne erfundene Prozentwerte. USB- und andere Beacons ohne Telemetrie bleiben uneingeschränkt nutzbar; kein Einfluss auf Zeitberechnung, keine zusätzlichen Standortrechte. |
 
 ## 12. Noch zu klärende Entwurfsentscheidungen
 
@@ -318,6 +323,7 @@ Die Zwischenstände 0.1.4–0.1.8 sind interne Entwicklungs-/Integrationsmeilens
 - SQLite-Schema, Backups/Wiederherstellung, UniFFI-Integrationsprüfung, tatsächliche Migration und optionaler Konfigurationsexport/-import.
 - Detaillierte PDF-Vorlagen, Exportprofil-Schema, konkrete Zielsystem-Spezifikationen, Rundung und Datenminimierung.
 - CDM-Machbarkeit mit bestehendem iBeacon, stabiler Identität, mehreren Arbeitsorten, Zeitgenauigkeit und iOS-Alternativen; siehe [Berechtigungskonzept](permissions.md).
+- Unterstützte Batterietelemetrieformate, Zuordnung und Empfang unter CDM/iOS, gerätespezifische Schwellen bei Spannungsdaten.
 - NFC- und Audio-Berechtigungen je Plattform, Format und maximale Länge von Audioaufnahmen.
 - Verfahren zur späteren Transkription, Löschung und Exportfreigabe für sensible Projekte.
 - Umfang der einfachen Änderungshistorie und rechtlich-organisatorische Eignung für konkrete Nachweiszwecke.

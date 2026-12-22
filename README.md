@@ -73,6 +73,10 @@ Ohne aktivierte Projektfunktionen bleibt die bisherige einfache Zeiterfassungsan
 
 Alle dort beschriebenen Erweiterungen sind geplant, nicht Bestandteil der verfügbaren APK 0.1.3.
 
+### Optionale Batterie- und Beacon-Zustandsüberwachung (geplant)
+
+Bei batteriebetriebenen Beacons soll OfficeBeacon – soweit der jeweilige Beacon verwertbare Batteriedaten liefert – den Ladezustand bzw. die Batteriespannung anzeigen und vor einer erschöpften Batterie warnen. Das iBeacon-Signal selbst enthält kein standardisiertes Batteriefeld; nutzbar sind zusätzliche BLE-Telemetriedaten (z. B. Eddystone-TLM), dokumentierte Herstellerdaten oder der optionale Bluetooth Battery Service. Vorgesehen sind ein dezentes Batteriesymbol im Dashboard-Header, Status je Beacon und konfigurierbare Warnschwellen. Die USB-versorgte aktuelle ESP32-Firmware benötigt diese Funktion nicht. Fehlende Batteriedaten beeinträchtigen die Zeiterfassung nicht; eine Funkunterbrechung wird nicht automatisch als leere Batterie interpretiert. Siehe [Konzept zur Beacon-Zustandsüberwachung](docs/beacon-health.md). Noch nicht implementiert.
+
 ## Prinzip
 
 ```mermaid

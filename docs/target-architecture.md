@@ -65,6 +65,10 @@ Im Modul Exchange erstellt Rust das gemeinsame, plattformneutrale Berichtsmodell
 
 Die bisherige Android-Erfassung benötigt Standortberechtigungen, obwohl keine GPS-Koordinaten abgefragt werden. Least Privilege ist ein verbindliches Schutzziel. Der Plattformadapter soll eine standortberechtigungsfreie Präsenzquelle auf Basis des Companion Device Manager erproben, bevor gegebenenfalls eine kompatible BLE-Advertising-Erweiterung der Firmware betrachtet wird. Der Rust-Core bleibt unabhängig vom Betriebssystem und erhält normalisierte Präsenzereignisse mit Zeit und Quelle. Die Eignung, Zeitgenauigkeit und erforderlichen Rechte werden auf Zielgeräten verifiziert; keine unzutreffende `neverForLocation`-Deklaration und kein stiller Rückfall auf Standortrechte. Siehe [Berechtigungskonzept und Verifikation](permissions.md). Für iOS ist eine entsprechende plattformspezifische Prüfung erforderlich.
 
+### Optionale Beacon-Zustandsdaten
+
+BLE-Batterietelemetrie wird nur bei unterstützten, eindeutig zuordenbaren Datenformaten verarbeitet. Der Plattformadapter liefert normierte Messart, Wert, Quelle und Zeit an den Rust-Core; dieser hält Zustands- und Warninformationen pro Beacon unabhängig von Arbeitszeit-/Projektkonten. Anzeige und lokale Benachrichtigung erfolgen in Kotlin bzw. Swift. Zusätzliche BLE-Advertising-Daten haben gegenüber einer aktiven GATT-Verbindung Vorrang; keine Ausweitung des Standortberechtigungsumfangs. Bestehende Beacons ohne Telemetrie bleiben kompatibel. Siehe [Zustandsüberwachung und Abnahmekriterien](beacon-health.md).
+
 ## 3. Gemeinsames Datenmodell, Migration und Kompatibilität
 
 - SQLite mit versioniertem Schema ist die geplante lokale Datenbasis. Arbeits- und Projektintervalle bleiben getrennt. Zeitinformationen, lokale Tageszuordnung, Quelle, Korrekturhistorie, Warnflags und optionale Projekt-/Notizbezüge werden explizit gespeichert.

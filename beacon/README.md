@@ -27,6 +27,10 @@ flowchart TD
   E --> E
 ```
 
+### Optionale Batterieüberwachung (Ausblick)
+
+Die aktuelle USB-versorgte ATOM-Matrix-Firmware sendet keine Batterietelemetrie. Standard-iBeacon besitzt kein Batteriefeld; der kalibrierte RSSI-Referenzwert ist kein Ladezustand. Für zukünftige batteriebetriebene Varianten können bei vorhandener Messhardware zusätzliche BLE-Telemetriepakete (z. B. Eddystone-TLM) ausgesendet werden. Externe USB-Powerbanks liefern dem ESP32 nicht automatisch ihren Ladezustand. Das iBeacon-Advertising und der LED-Heartbeat bleiben unverändert. Details: [Beacon-Zustandsüberwachung](../docs/beacon-health.md).
+
 ## Fertiges Firmware-Image flashen
 
 [OfficeBeacon-heart.bin](firmware/OfficeBeacon-heart.bin) ist ein **kombiniertes Flash-Image** für Adresse `0x0`. Das Flashen überschreibt die bisherige Firmware. Vorher ggf. vorhandenen Flash sichern.
